@@ -24,7 +24,6 @@ keeps the one it has.
 | `tai-nghe` | Tai nghe | `3a8e7aee-9455-52a3-be9a-3790e375821a` |
 | `dong-ho-thong-minh` | Đồng hồ thông minh | `5e8b4230-0d61-5f2b-a468-5499e8e7331b` |
 | `phu-kien` | Phụ kiện | `cec6d4cc-9d78-55d8-aaf7-35d3bcf87a9f` |
-| `demo` | Demo | `4ef9d6be-fda4-514d-871f-3cb98fd5762b` |
 
 ## Products
 
@@ -139,17 +138,16 @@ they stay as literals. Everything below is `uuid5` under
 | `apple-watch-ultra-2-2024-49mm-4g-vien-titan-day-alpine-size-l` | Apple Watch Ultra 2 2024 49mm 4G Viền Titan Dây Alpine Size L | Chính hãng VN/A | `dong-ho-thong-minh` | 16,990,000 | 9 |
 | `hub-usb-3-0-orico-twu3-4a-bk-3-in-1` | Hub USB 3.0 Orico TWU3-4A-BK 3 in 1 | `phu-kien` | 239,000 | 6 |
 
-## Demo products for the tier ladder
+## Demo products for the tier ladder — removed
 
-Priced so a fresh account reaches each tier in one order, in this sequence. Catalog `V6`,
-inventory `V4`. They sit in the `demo` category, sorted last, so the app can keep them out of
-the real catalogue.
+Catalog `V6` and inventory `V4` seeded three products priced 10, 20 and 30 million, in a `demo`
+category sorted last, so a fresh account could reach each tier in one order. Catalog `V7` and
+inventory `V5` delete all three and the category with them.
 
-| Slug | Name | Price (VND) | Lifetime after | Reaches | Seed stock |
-|---|---|---:|---:|---|---:|
-| `demo-tier-a` | Demo A - 10 triệu | 10,000,000 | 10,000 | tier 1 | 999 |
-| `demo-tier-b` | Demo B - 20 triệu | 20,000,000 | 30,000 | tier 2 | 999 |
-| `demo-tier-c` | Demo C - 30 triệu | 30,000,000 | 60,000 | tier 3 | 999 |
+Their UUIDs are recorded here because orders placed before the removal still reference them.
+`order_items` snapshots name, price and thumbnail at checkout and holds no foreign key into
+`catalog.products`, so that history still renders; only the product link from such an order
+404s. Do not reuse these ids.
 
 | Slug | UUID |
 |---|---|

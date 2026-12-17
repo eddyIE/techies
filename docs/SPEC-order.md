@@ -11,6 +11,87 @@ real distributed complexity; it is where the project earns its grade.
 
 ## Data Model
 
+The domain classes of this service, as `Hình 3.2` of the report. Composition is used where
+the child cannot exist on its own: an `OrderItem` belongs to exactly one `Order` and dies
+with it, and `ShippingAddress` is an `@Embeddable` whose columns sit in the `orders` row
+rather than a table of its own. `ProductReview` points at an `OrderItem` rather than a
+product, because the right to review comes from one specific purchase.
+
+```mermaid
+%% name: order-class-diagram
+classDiagram
+    direction TB
+
+    class Cart {
+        +UUID userId
+        +addItem(productId, quantity)
+        +removeItem(item)
+        +clear()
+    }
+    class CartItem {
+        +UUID productId
+        +int quantity
+        +Instant addedAt
+    }
+
+    class Order {
+        +String orderRef
+        +OrderStatus status
+        +BigDecimal subtotal
+        +BigDecimal discount
+        +BigDecimal total
+        +awaitPayment()
+        +confirm(paymentRef)
+        +complete()
+        +fail(code)
+        +cancel()
+    }
+    class OrderItem {
+        +UUID productId
+        +String productName
+        +BigDecimal unitPrice
+        +int quantity
+        +BigDecimal lineTotal
+    }
+    class ShippingAddress {
+        <<Embeddable>>
+        +String recipientName
+        +String phone
+        +String line1, ward, district, province
+    }
+
+    class Coupon {
+        +String code
+        +BigDecimal discountAmount
+        +discountFor(subtotal)
+    }
+    class ProductReview {
+        +UUID orderItemId
+        +short rating
+        +String comment
+    }
+
+    class OrderStatus {
+        <<enumeration>>
+        PENDING
+        AWAITING_PAYMENT
+        CONFIRMED
+        COMPLETED
+        FAILED
+        CANCELLED
+    }
+
+    Cart "1" *-- "0..*" CartItem : items
+    Cart ..> Order : đặt hàng
+
+    Order "1" *-- "0..*" OrderItem : items
+    Order "1" *-- "1" ShippingAddress : địa chỉ lưu trên đơn
+    Order --> OrderStatus : trạng thái
+    Order ..> Coupon : couponCode
+    OrderItem <.. ProductReview : chỉ dòng đã mua mới được đánh giá
+```
+
+
 **carts** — id (uuid), user_id (uuid, UNIQUE — one cart per user), created_at, updated_at.
 
 **cart_items** — id, cart_id FK, product_id, quantity (≥1), added_at.

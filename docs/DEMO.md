@@ -233,15 +233,16 @@ at 0 — never negative. Three overlapping guards make that true: the atomic
 
 ## 9. Loyalty: tier 0 to tier 3 in three orders
 
-Three demo products priced for exactly this, in their own `demo` category so the real
-catalogue is untouched. Ids are in `docs/SEED-IDS.md`.
+Three orders of the same real product, because at 29.990.000d it credits 29.990 points and the
+thresholds are 10.000, 30.000 and 60.000: each order crosses exactly one tier. No demo-only
+product is involved, so the walk exercises the real catalogue.
 
 Use a **fresh account** — the walk is about watching the tier climb from nothing.
 
 ```bash
-DEMO_A=9c57e463-c2ec-560b-b0ca-c84f6a7a56e7   # 10.000.000d -> tier 1
-DEMO_B=0c00e340-1aee-5a44-90a5-1b734973daad   # 20.000.000d -> tier 2
-DEMO_C=a55d0844-ed95-5ca5-b69b-374bcedf9e0e   # 30.000.000d -> tier 3
+# Samsung Galaxy S24 Ultra 256GB, 29.990.000d. Any product over 10 million does the job;
+# this one happens to step one tier per order. Check stock first if you repeat the walk.
+PRODUCT=34354145-85e1-5538-b6e5-a46656eebaf3
 
 curl -s "$API/loyalty/me" -H "Authorization: Bearer $TOKEN"
 # tier 0, lifetimePoints 0, pointsToNextTier 10000, and the whole ladder attached
@@ -264,9 +265,9 @@ buy_and_complete() {
     | python3 -c 'import sys,json;d=json.load(sys.stdin);print("tier",d["tier"],"| lifetime",d["lifetimePoints"],"| balance",d["balance"],"| toNext",d["pointsToNextTier"])'
 }
 
-buy_and_complete $DEMO_A    # tier 1 | lifetime 10000 | balance 10000 | toNext 20000
-buy_and_complete $DEMO_B    # tier 2 | lifetime 30000 | balance 30000 | toNext 30000
-buy_and_complete $DEMO_C    # tier 3 | lifetime 60000 | balance 60000 | toNext None
+buy_and_complete $PRODUCT   # tier 1 | lifetime 29990 | balance 29990 | toNext 10
+buy_and_complete $PRODUCT   # tier 2 | lifetime 59980 | balance 59980 | toNext 20
+buy_and_complete $PRODUCT   # tier 3 | lifetime 89970 | balance 89970 | toNext None
 ```
 
 One voucher per tier crossed, issued in the same transaction as the points:

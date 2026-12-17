@@ -5,6 +5,7 @@ target/
 *.jar
 !maven-wrapper.jar
 .env
+.claude
 *.log
 .idea/
 *.iml
@@ -18,3 +19,6 @@ tools/crawler/
 # Runtime logs. logback-spring.xml writes and rotates these per service; committing them
 # means every run shows up as a diff and rotated archives churn the history.
 */logs/
+deploy/
+scripts/
+tasks/

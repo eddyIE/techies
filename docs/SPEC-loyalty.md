@@ -238,19 +238,15 @@ total.
 - **≥1 gift with `stock` 0** — the `GIFT_OUT_OF_STOCK` branch
 - **≥1 gift priced above any seeded balance** — the `INSUFFICIENT_POINTS` branch
 
-Walking the ladder needs purchases of a known value, so `catalog` seeds three demo products and
-`inventory` stocks them at 999 units. At 1 point per 1.000đ they step a fresh account from tier 0
-to tier 3 in three orders:
+Walking the ladder once needed purchases of a known value, so `catalog` V6 seeded three demo
+products priced 10, 20 and 30 million and `inventory` V4 stocked them at 999 units. Both are
+removed again by `catalog` V7 and `inventory` V5: they were live products the API served, and a
+category sorted last is a presentation trick rather than real concealment.
 
-| Product | Price | Bought at | Reaches |
-|---|---|---|---|
-| Demo A | 10.000.000đ | tier 0 | tier 1 — 10.000 points |
-| Demo B | 20.000.000đ | tier 1 | tier 2 — 30.000 points |
-| Demo C | 30.000.000đ | tier 2 | tier 3 — 60.000 points |
-
-They live in their own category so the app can keep them out of the real catalogue rather than
-showing customers a product called "Demo A". Ids go in `docs/SEED-IDS.md` and the walkthrough in
-`docs/DEMO.md`.
+Climbing the ladder on a fresh account now means ordering real catalogue items worth 10.000.000đ,
+then 30.000.000đ lifetime, then 60.000.000đ. The thresholds themselves are unchanged and still
+seeded by `V1__init.sql`, so nothing about awarding or voucher issue depends on those products.
+The walkthrough is in `docs/DEMO.md`.
 
 ## Acceptance Criteria
 

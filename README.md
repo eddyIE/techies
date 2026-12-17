@@ -20,6 +20,7 @@ flowchart TB
         inventory["<b>inventory-service</b> :8083<br/>stock truth<br/>deduct / restore"]
         order["<b>order-service</b> :8084<br/>cart · orders<br/><b>CHECKOUT SAGA</b>"]
         ai["<b>ai-service</b> :8085<br/>product assistant<br/>Gemini + tool calling"]
+        loyalty["<b>loyalty-service</b> :8086<br/>points · tiers<br/>gifts · vouchers"]
     end
 
     subgraph pg["PostgreSQL 16 — one container, one private schema per service"]
@@ -28,6 +29,7 @@ flowchart TB
         scat[("catalog")]
         sinv[("inventory")]
         sord[("orders")]
+        sloy[("loyalty")]
     end
 
     eureka["<b>discovery-server</b> :8761<br/>Eureka registry"]
@@ -38,16 +40,19 @@ flowchart TB
     gw --> inventory
     gw --> order
     gw --> ai
+    gw --> loyalty
 
     order -. "address snapshot" .-> identity
     order -. "price snapshot" .-> catalog
     order -. "deduct / restore" .-> inventory
+    order -. "voucher hold / release" .-> loyalty
     ai -. "product + search" .-> catalog
 
     identity --- sid
     catalog --- scat
     inventory --- sinv
     order --- sord
+    loyalty --- sloy
 
     internal -. "all services register · gateway resolves" .-> eureka
 
@@ -61,7 +66,7 @@ flowchart TB
     %% The checkout saga's service-to-service calls. These indices count EVERY edge above,
     %% in source order, so inserting an edge earlier silently recolours the wrong ones —
     %% re-count after any change to the arrows above.
-    linkStyle 6,7,8 stroke:#c2410c,stroke-width:2px
+    linkStyle 7,8,9,10 stroke:#c2410c,stroke-width:2px
 ```
 
 > A PNG of this diagram for slides or a written report is at
@@ -78,7 +83,7 @@ Three things the diagram is meant to show:
 1. **One way in.** Only `api-gateway` publishes a port. Every other service is reachable
    solely on the compose network, which is what makes the `X-User-Id` header it injects safe
    for the other services to trust.
-2. **`order` depends on the other three; none of them depend on it.** The dependency arrows
+2. **`order` depends on the other four; none of them depend on it.** The dependency arrows
    point one way, so there are no cycles.
 3. **No shared database.** One Postgres container, but each service owns a private schema and
    never reads another's. Cross-service data is fetched over HTTP, not by joining tables.

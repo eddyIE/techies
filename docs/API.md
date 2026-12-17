@@ -337,7 +337,7 @@ Creates an account, unverified, and mails a 6-digit code to the address. Email i
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "password": "password1",
   "fullName": "Nguyen Van A",
   "phone": "0901234567"
@@ -348,8 +348,8 @@ Creates an account, unverified, and mails a 6-digit code to the address. Email i
 
 ```json
 {
-  "userId": "cf73ec64-70f7-4ede-a900-c7f2d32bcf87",
-  "email": "fe-demo-499121@techies.vn",
+  "userId": "0b00b2aa-fc32-4e81-b2f4-2ea47d57bfdf",
+  "email": "fe-demo-a347f4@techies.vn",
   "verificationRequired": true
 }
 ```
@@ -365,7 +365,7 @@ Registering an existing email, including in different casing.
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "password": "password1",
   "fullName": "Nguyen Van A",
   "phone": "0901234567"
@@ -376,7 +376,7 @@ Registering an existing email, including in different casing.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.266528263Z",
+  "timestamp": "2026-12-03T14:44:45.021725547Z",
   "status": 409,
   "code": "EMAIL_ALREADY_EXISTS",
   "message": "An account with this email already exists",
@@ -406,15 +406,15 @@ Shows the `fieldErrors` map you bind to form fields.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.274585804Z",
+  "timestamp": "2026-12-03T14:44:45.036682214Z",
   "status": 400,
   "code": "VALIDATION_ERROR",
   "message": "Request validation failed",
   "path": "/auth/register",
   "fieldErrors": {
     "phone": "must be 9-11 digits",
-    "email": "must be a well-formed email address",
-    "fullName": "must not be blank"
+    "fullName": "must not be blank",
+    "email": "must be a well-formed email address"
   }
 }
 ```
@@ -430,7 +430,7 @@ The password is right; the address has not been confirmed. Send the user to the 
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "password": "password1"
 }
 ```
@@ -439,7 +439,7 @@ The password is right; the address has not been confirmed. Send the user to the 
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.361623096Z",
+  "timestamp": "2026-12-03T14:44:45.128164297Z",
   "status": 403,
   "code": "EMAIL_NOT_VERIFIED",
   "message": "Tài khoản chưa được xác thực. Vui lòng nhập mã đã gửi tới email của bạn",
@@ -458,7 +458,7 @@ Five wrong guesses burn the code; the sixth attempt returns `429 TOO_MANY_VERIFI
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "code": "000000"
 }
 ```
@@ -467,7 +467,7 @@ Five wrong guesses burn the code; the sixth attempt returns `429 TOO_MANY_VERIFI
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.527981763Z",
+  "timestamp": "2026-12-03T14:44:45.378847589Z",
   "status": 400,
   "code": "INVALID_VERIFICATION_CODE",
   "message": "Mã xác thực không đúng",
@@ -488,7 +488,7 @@ A code already spent, or one for an account that is verified already, returns `4
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "code": "123456"
 }
 ```
@@ -501,8 +501,8 @@ A code already spent, or one for an account that is verified already, returns `4
   "tokenType": "Bearer",
   "expiresIn": 2592000,
   "user": {
-    "id": "cf73ec64-70f7-4ede-a900-c7f2d32bcf87",
-    "email": "fe-demo-499121@techies.vn",
+    "id": "0b00b2aa-fc32-4e81-b2f4-2ea47d57bfdf",
+    "email": "fe-demo-a347f4@techies.vn",
     "fullName": "Nguyen Van A",
     "phone": "0901234567",
     "avatarUrl": null
@@ -521,7 +521,7 @@ One code per minute per purpose. The previous code keeps working meanwhile, so s
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "purpose": "REGISTRATION"
 }
 ```
@@ -530,7 +530,7 @@ One code per minute per purpose. The previous code keeps working meanwhile, so s
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.369468096Z",
+  "timestamp": "2026-12-03T14:44:45.142753214Z",
   "status": 429,
   "code": "VERIFICATION_CODE_REQUESTED_TOO_SOON",
   "message": "Vui lòng đợi 59 giây trước khi yêu cầu mã mới",
@@ -573,7 +573,7 @@ Returns the token plus the user, so Login need not call `/users/me` after.
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "password": "password1"
 }
 ```
@@ -586,8 +586,8 @@ Returns the token plus the user, so Login need not call `/users/me` after.
   "tokenType": "Bearer",
   "expiresIn": 2592000,
   "user": {
-    "id": "cf73ec64-70f7-4ede-a900-c7f2d32bcf87",
-    "email": "fe-demo-499121@techies.vn",
+    "id": "0b00b2aa-fc32-4e81-b2f4-2ea47d57bfdf",
+    "email": "fe-demo-a347f4@techies.vn",
     "fullName": "Nguyen Van A",
     "phone": "0901234567",
     "avatarUrl": null
@@ -606,7 +606,7 @@ Identical response whether the email is unknown or the password is wrong, so the
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "password": "wrongpassword1"
 }
 ```
@@ -615,7 +615,7 @@ Identical response whether the email is unknown or the password is wrong, so the
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:04.837412596Z",
+  "timestamp": "2026-12-03T14:44:45.679519964Z",
   "status": 401,
   "code": "INVALID_CREDENTIALS",
   "message": "Email or password is incorrect",
@@ -634,7 +634,7 @@ Lets the forgot-password screen tell the user there is no account before it asks
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn"
+  "email": "fe-demo-a347f4@techies.vn"
 }
 ```
 
@@ -642,7 +642,7 @@ Lets the forgot-password screen tell the user there is no account before it asks
 
 ```json
 {
-  "email": "fe-demo-499121@techies.vn",
+  "email": "fe-demo-a347f4@techies.vn",
   "exists": true
 }
 ```
@@ -693,7 +693,7 @@ Step 2. `204` whether or not an account exists at that address.
 
 ```json
 {
-  "email": "fe-reset-57db55@techies.vn",
+  "email": "fe-reset-c86b14@techies.vn",
   "purpose": "PASSWORD_RESET"
 }
 ```
@@ -717,7 +717,7 @@ The password policy is checked first, so a weak new password returns `400 WEAK_P
 
 ```json
 {
-  "email": "fe-reset-57db55@techies.vn",
+  "email": "fe-reset-c86b14@techies.vn",
   "code": "123456",
   "newPassword": "newpassword9"
 }
@@ -740,7 +740,7 @@ The code is the proof of ownership. Until identity `V3` this endpoint needed onl
 
 ```json
 {
-  "email": "fe-reset-57db55@techies.vn",
+  "email": "fe-reset-c86b14@techies.vn",
   "code": "000000",
   "newPassword": "newpassword9"
 }
@@ -750,7 +750,7 @@ The code is the proof of ownership. Until identity `V3` this endpoint needed onl
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:05.517771222Z",
+  "timestamp": "2026-12-03T14:44:46.326419131Z",
   "status": 400,
   "code": "INVALID_VERIFICATION_CODE",
   "message": "Mã xác thực không đúng hoặc đã được sử dụng",
@@ -773,8 +773,8 @@ For the Profile screen.
 
 ```json
 {
-  "id": "cf73ec64-70f7-4ede-a900-c7f2d32bcf87",
-  "email": "fe-demo-499121@techies.vn",
+  "id": "0b00b2aa-fc32-4e81-b2f4-2ea47d57bfdf",
+  "email": "fe-demo-a347f4@techies.vn",
   "fullName": "Nguyen Van A",
   "phone": "0901234567",
   "avatarUrl": null
@@ -801,8 +801,8 @@ Name and phone only. Email cannot change — it is the login identifier.
 
 ```json
 {
-  "id": "cf73ec64-70f7-4ede-a900-c7f2d32bcf87",
-  "email": "fe-demo-499121@techies.vn",
+  "id": "0b00b2aa-fc32-4e81-b2f4-2ea47d57bfdf",
+  "email": "fe-demo-a347f4@techies.vn",
   "fullName": "Nguyen Van B",
   "phone": "0909999999",
   "avatarUrl": null
@@ -820,7 +820,7 @@ What the app gets when the token is missing or expired.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:05.545240555Z",
+  "timestamp": "2026-12-03T14:44:46.349800464Z",
   "status": 401,
   "code": "UNAUTHENTICATED",
   "message": "Authentication required",
@@ -865,7 +865,7 @@ The user's first address becomes the default automatically, so Checkout always h
 
 ```json
 {
-  "id": "6c594b0a-b97b-4a2e-a65d-a8cc36a85173",
+  "id": "d8a9e926-a6e1-471f-a031-5cbdce3551ab",
   "recipientName": "Nguyen Van B",
   "phone": "0907654321",
   "line1": "12 Nguyen Hue",
@@ -888,7 +888,7 @@ Default first, then newest. Use the first entry to preselect at Checkout.
 ```json
 [
   {
-    "id": "6c594b0a-b97b-4a2e-a65d-a8cc36a85173",
+    "id": "d8a9e926-a6e1-471f-a031-5cbdce3551ab",
     "recipientName": "Nguyen Van B",
     "phone": "0907654321",
     "line1": "12 Nguyen Hue",
@@ -1004,8 +1004,8 @@ Searching "điện thoại" will not return all phones; use `categoryId` for tha
   ],
   "page": 0,
   "size": 2,
-  "totalElements": 63,
-  "totalPages": 32
+  "totalElements": 60,
+  "totalPages": 30
 }
 ```
 
@@ -1098,7 +1098,7 @@ Includes the description and image gallery.
 
 ### Product detail — gone
 
-`GET /products/8b580c34-f948-4a8e-8b98-d943e73c336d` · **Public — no token** · responds `404`
+`GET /products/b8fa5229-b297-4f82-8d1a-edd9b5de9d19` · **Public — no token** · responds `404`
 
 Unknown or delisted products return 404.
 
@@ -1106,11 +1106,11 @@ Unknown or delisted products return 404.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:05.628008388Z",
+  "timestamp": "2026-12-03T14:44:46.520291339Z",
   "status": 404,
   "code": "PRODUCT_NOT_FOUND",
   "message": "Product not found",
-  "path": "/products/8b580c34-f948-4a8e-8b98-d943e73c336d"
+  "path": "/products/b8fa5229-b297-4f82-8d1a-edd9b5de9d19"
 }
 ```
 
@@ -1176,7 +1176,7 @@ Every response returns the **whole cart**, so the UI can re-render from one payl
 {
   "items": [
     {
-      "id": "b0761629-474c-4504-8db6-122c160bac53",
+      "id": "9cdc978b-614c-4bde-9261-293d4552ffe5",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "name": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1194,7 +1194,7 @@ Every response returns the **whole cart**, so the UI can re-render from one payl
 
 ### Change quantity
 
-`PUT /cart/items/b0761629-474c-4504-8db6-122c160bac53` · **Bearer token required** · responds `200`
+`PUT /cart/items/9cdc978b-614c-4bde-9261-293d4552ffe5` · **Bearer token required** · responds `200`
 
 `quantity: 0` removes the line. `DELETE /cart/items/{itemId}` does the same and returns `204`.
 
@@ -1212,7 +1212,7 @@ Every response returns the **whole cart**, so the UI can re-render from one payl
 {
   "items": [
     {
-      "id": "b0761629-474c-4504-8db6-122c160bac53",
+      "id": "9cdc978b-614c-4bde-9261-293d4552ffe5",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "name": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1244,7 +1244,7 @@ Every response returns the **whole cart**, so the UI can re-render from one payl
 {
   "items": [
     {
-      "id": "b0761629-474c-4504-8db6-122c160bac53",
+      "id": "9cdc978b-614c-4bde-9261-293d4552ffe5",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "name": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1447,7 +1447,7 @@ Written by ai-service from the reviews order-service holds, then cached against 
 
 ### Review summary — nothing to summarise
 
-`GET /products/b6f87b01-d775-5c86-b8cf-4833bbdd452f/review-summary` · **Public — no token** · responds `200`
+`GET /products/f02ca688-a95d-5ebe-b6d4-04b5f911504f/review-summary` · **Public — no token** · responds `200`
 
 Under three reviews. The body is literally `null` and the status is still 200: show nothing, and do not treat it as an error.
 
@@ -1506,7 +1506,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 
 ```json
 {
-  "addressId": "6c594b0a-b97b-4a2e-a65d-a8cc36a85173",
+  "addressId": "d8a9e926-a6e1-471f-a031-5cbdce3551ab",
   "paymentMethod": "MOCK_CARD"
 }
 ```
@@ -1516,8 +1516,8 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 ```json
 {
   "order": {
-    "id": "9feb0341-9e8f-4bd6-be57-3d0302e36057",
-    "orderRef": "ORD-100117",
+    "id": "48e54d8e-a82a-4c0e-bb4c-042a5254746d",
+    "orderRef": "ORD-100155",
     "status": "AWAITING_PAYMENT",
     "failureCode": null,
     "subtotal": 29990000.0,
@@ -1538,7 +1538,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
     },
     "items": [
       {
-        "id": "03d7480b-a9c9-4ce0-95e3-67c44e0fb186",
+        "id": "19a22a96-8c4b-4c68-ad03-738e3795e460",
         "productId": "759d9034-b058-5375-aa35-cadf437332c3",
         "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
         "unitPrice": 29990000.0,
@@ -1548,7 +1548,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
         "reviewed": false
       }
     ],
-    "createdAt": "2026-10-09T08:14:05.692682Z"
+    "createdAt": "2026-12-03T14:44:46.675435Z"
   },
   "message": "Order placed, complete the payment to confirm it"
 }
@@ -1557,7 +1557,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 
 ### Payment — success
 
-`POST /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/payment` · **Bearer token required** · responds `200`
+`POST /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/payment` · **Bearer token required** · responds `200`
 
 `status: CONFIRMED`. The cart is now empty and the stock is sold.
 
@@ -1575,8 +1575,8 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 ```json
 {
   "order": {
-    "id": "9feb0341-9e8f-4bd6-be57-3d0302e36057",
-    "orderRef": "ORD-100117",
+    "id": "48e54d8e-a82a-4c0e-bb4c-042a5254746d",
+    "orderRef": "ORD-100155",
     "status": "CONFIRMED",
     "failureCode": null,
     "subtotal": 29990000.0,
@@ -1597,7 +1597,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
     },
     "items": [
       {
-        "id": "03d7480b-a9c9-4ce0-95e3-67c44e0fb186",
+        "id": "19a22a96-8c4b-4c68-ad03-738e3795e460",
         "productId": "759d9034-b058-5375-aa35-cadf437332c3",
         "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
         "unitPrice": 29990000.0,
@@ -1607,7 +1607,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
         "reviewed": false
       }
     ],
-    "createdAt": "2026-10-09T08:14:05.692682Z"
+    "createdAt": "2026-12-03T14:44:46.675435Z"
   },
   "cartRestore": null
 }
@@ -1616,7 +1616,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 
 ### Payment — failed
 
-`POST /orders/4f8aaf42-c6c0-466c-a2e4-e70aeb987426/payment` · **Bearer token required** · responds `200`
+`POST /orders/53c3a68b-2f44-42ce-a76f-268802a3d41c/payment` · **Bearer token required** · responds `200`
 
 **HTTP 200 with a FAILED order.** Stock that was held has been released, and the ordered lines are back in the cart. Read `cartRestore` for what could not be returned.
 
@@ -1634,8 +1634,8 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
 ```json
 {
   "order": {
-    "id": "4f8aaf42-c6c0-466c-a2e4-e70aeb987426",
-    "orderRef": "ORD-100118",
+    "id": "53c3a68b-2f44-42ce-a76f-268802a3d41c",
+    "orderRef": "ORD-100156",
     "status": "FAILED",
     "failureCode": "PAYMENT_FAILED",
     "subtotal": 29990000.0,
@@ -1656,7 +1656,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
     },
     "items": [
       {
-        "id": "df8ad138-a9cd-4db8-abe1-35e5d5864e0a",
+        "id": "12b90714-ad71-47e0-9cd3-5861f863140d",
         "productId": "759d9034-b058-5375-aa35-cadf437332c3",
         "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
         "unitPrice": 29990000.0,
@@ -1666,7 +1666,7 @@ checkout nobody pays for is expired after 15 minutes and its stock returned. Rep
         "reviewed": false
       }
     ],
-    "createdAt": "2026-10-09T08:14:05.744816Z"
+    "createdAt": "2026-12-03T14:44:46.818756Z"
   },
   "cartRestore": {
     "linesReturned": 1,
@@ -1686,7 +1686,7 @@ The order never reached the payment step. Refresh the cart to see what is unavai
 
 ```json
 {
-  "addressId": "6c594b0a-b97b-4a2e-a65d-a8cc36a85173",
+  "addressId": "d8a9e926-a6e1-471f-a031-5cbdce3551ab",
   "paymentMethod": "COD"
 }
 ```
@@ -1696,8 +1696,8 @@ The order never reached the payment step. Refresh the cart to see what is unavai
 ```json
 {
   "order": {
-    "id": "5eda0fc2-ab3e-45dd-b23a-c9c4a6e52b22",
-    "orderRef": "ORD-100119",
+    "id": "e049cb96-a464-4cbe-b9b7-46fc965f750c",
+    "orderRef": "ORD-100157",
     "status": "FAILED",
     "failureCode": "OUT_OF_STOCK",
     "subtotal": 43980000.0,
@@ -1718,7 +1718,7 @@ The order never reached the payment step. Refresh the cart to see what is unavai
     },
     "items": [
       {
-        "id": "05555843-1f1c-44d4-aacc-191404337c86",
+        "id": "e70141b3-a10b-4bd3-8a08-1734bab7e79b",
         "productId": "759d9034-b058-5375-aa35-cadf437332c3",
         "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
         "unitPrice": 29990000.0,
@@ -1728,7 +1728,7 @@ The order never reached the payment step. Refresh the cart to see what is unavai
         "reviewed": false
       },
       {
-        "id": "24c54be4-7b9c-41ee-81f2-c6e1f529f8d7",
+        "id": "4d535fb3-b4c5-425f-94b5-4f3ca34a5f5f",
         "productId": "b9606e9b-ec51-5d2a-b26e-fd1466cb8bf8",
         "productName": "MSI Modern 14 C13M",
         "unitPrice": 13990000.0,
@@ -1755,8 +1755,8 @@ Newest first. Each row carries `firstItem` (so a row renders a picture and a nam
 {
   "content": [
     {
-      "id": "ade763e1-d5d6-4bf8-bae6-e7130a3f7062",
-      "orderRef": "ORD-100120",
+      "id": "bd047a8a-38f7-45ca-8983-0fc003c825dc",
+      "orderRef": "ORD-100158",
       "status": "FAILED",
       "failureCode": "OUT_OF_STOCK",
       "total": 73940000.0,
@@ -1768,11 +1768,11 @@ Newest first. Each row carries `firstItem` (so a row renders a picture and a nam
         "quantity": 2
       },
       "reviewed": false,
-      "createdAt": "2026-10-09T08:14:05.872242Z"
+      "createdAt": "2026-12-03T14:44:47.010941Z"
     },
     {
-      "id": "5eda0fc2-ab3e-45dd-b23a-c9c4a6e52b22",
-      "orderRef": "ORD-100119",
+      "id": "e049cb96-a464-4cbe-b9b7-46fc965f750c",
+      "orderRef": "ORD-100157",
       "status": "FAILED",
       "failureCode": "OUT_OF_STOCK",
       "total": 43980000.0,
@@ -1784,10 +1784,10 @@ Newest first. Each row carries `firstItem` (so a row renders a picture and a nam
         "quantity": 1
       },
       "reviewed": false,
-      "createdAt": "2026-10-09T08:14:05.817890Z"
+      "createdAt": "2026-12-03T14:44:46.939522Z"
     },
     {
-      "id": "4f8aaf42-c6c0-466c-a2e4-e70aeb987426",
+      "id": "53c3a68b-2f44-42ce-a76f-268802a3d41c",
   ...
 }
 ```
@@ -1795,7 +1795,7 @@ Newest first. Each row carries `firstItem` (so a row renders a picture and a nam
 
 ### Order detail
 
-`GET /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057` · **Bearer token required** · responds `200`
+`GET /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d` · **Bearer token required** · responds `200`
 
 Prices and the shipping address are snapshots taken at checkout — a later catalog price change never alters a past order. Another user's order returns 403.
 
@@ -1803,8 +1803,8 @@ Prices and the shipping address are snapshots taken at checkout — a later cata
 
 ```json
 {
-  "id": "9feb0341-9e8f-4bd6-be57-3d0302e36057",
-  "orderRef": "ORD-100117",
+  "id": "48e54d8e-a82a-4c0e-bb4c-042a5254746d",
+  "orderRef": "ORD-100155",
   "status": "CONFIRMED",
   "failureCode": null,
   "subtotal": 29990000.0,
@@ -1825,7 +1825,7 @@ Prices and the shipping address are snapshots taken at checkout — a later cata
   },
   "items": [
     {
-      "id": "03d7480b-a9c9-4ce0-95e3-67c44e0fb186",
+      "id": "19a22a96-8c4b-4c68-ad03-738e3795e460",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1835,14 +1835,14 @@ Prices and the shipping address are snapshots taken at checkout — a later cata
       "reviewed": false
     }
   ],
-  "createdAt": "2026-10-09T08:14:05.692682Z"
+  "createdAt": "2026-12-03T14:44:46.675435Z"
 }
 ```
 
 
 ### Update order status (demo)
 
-`PUT /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/status` · **Bearer token required** · responds `200`
+`PUT /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/status` · **Bearer token required** · responds `200`
 
 Moves one of your own orders to any status, so the lifecycle can be shown without a management app. Nothing else sets `COMPLETED`: there is no fulfilment process and so no actor to move an order on from `CONFIRMED`.
 
@@ -1869,8 +1869,8 @@ Moves one of your own orders to any status, so the lifecycle can be shown withou
 
 ```json
 {
-  "id": "9feb0341-9e8f-4bd6-be57-3d0302e36057",
-  "orderRef": "ORD-100117",
+  "id": "48e54d8e-a82a-4c0e-bb4c-042a5254746d",
+  "orderRef": "ORD-100155",
   "status": "COMPLETED",
   "failureCode": null,
   "subtotal": 29990000.0,
@@ -1891,7 +1891,7 @@ Moves one of your own orders to any status, so the lifecycle can be shown withou
   },
   "items": [
     {
-      "id": "03d7480b-a9c9-4ce0-95e3-67c44e0fb186",
+      "id": "19a22a96-8c4b-4c68-ad03-738e3795e460",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1901,14 +1901,14 @@ Moves one of your own orders to any status, so the lifecycle can be shown withou
       "reviewed": false
     }
   ],
-  "createdAt": "2026-10-09T08:14:05.692682Z"
+  "createdAt": "2026-12-03T14:44:46.675435Z"
 }
 ```
 
 
 ### Update order status — PENDING refused
 
-`PUT /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/status` · **Bearer token required** · responds `400`
+`PUT /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/status` · **Bearer token required** · responds `400`
 
 `PENDING` is an internal saga state the app has no screen for, so it is the one status this endpoint will not set.
 
@@ -1924,18 +1924,18 @@ Moves one of your own orders to any status, so the lifecycle can be shown withou
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:05.978251555Z",
+  "timestamp": "2026-12-03T14:44:47.287326673Z",
   "status": 400,
   "code": "VALIDATION_ERROR",
   "message": "PENDING is an internal state and cannot be set",
-  "path": "/orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/status"
+  "path": "/orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/status"
 }
 ```
 
 
 ### Cancel order
 
-`POST /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/cancel` · **Bearer token required** · responds `200`
+`POST /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/cancel` · **Bearer token required** · responds `200`
 
 Only a `CONFIRMED` order can be cancelled. Stock is returned and payment refunded.
 
@@ -1943,8 +1943,8 @@ Only a `CONFIRMED` order can be cancelled. Stock is returned and payment refunde
 
 ```json
 {
-  "id": "9feb0341-9e8f-4bd6-be57-3d0302e36057",
-  "orderRef": "ORD-100117",
+  "id": "48e54d8e-a82a-4c0e-bb4c-042a5254746d",
+  "orderRef": "ORD-100155",
   "status": "CANCELLED",
   "failureCode": null,
   "subtotal": 29990000.0,
@@ -1965,7 +1965,7 @@ Only a `CONFIRMED` order can be cancelled. Stock is returned and payment refunde
   },
   "items": [
     {
-      "id": "03d7480b-a9c9-4ce0-95e3-67c44e0fb186",
+      "id": "19a22a96-8c4b-4c68-ad03-738e3795e460",
       "productId": "759d9034-b058-5375-aa35-cadf437332c3",
       "productName": "Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)",
       "unitPrice": 29990000.0,
@@ -1975,14 +1975,14 @@ Only a `CONFIRMED` order can be cancelled. Stock is returned and payment refunde
       "reviewed": false
     }
   ],
-  "createdAt": "2026-10-09T08:14:05.692682Z"
+  "createdAt": "2026-12-03T14:44:46.675435Z"
 }
 ```
 
 
 ### Cancel — not allowed
 
-`POST /orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/cancel` · **Bearer token required** · responds `409`
+`POST /orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/cancel` · **Bearer token required** · responds `409`
 
 Show the Cancel button only when `status == "CONFIRMED"`.
 
@@ -1990,11 +1990,11 @@ Show the Cancel button only when `status == "CONFIRMED"`.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:06.001460930Z",
+  "timestamp": "2026-12-03T14:44:47.335770048Z",
   "status": 409,
   "code": "ORDER_NOT_CANCELLABLE",
   "message": "An order in status CANCELLED cannot be cancelled",
-  "path": "/orders/9feb0341-9e8f-4bd6-be57-3d0302e36057/cancel"
+  "path": "/orders/48e54d8e-a82a-4c0e-bb4c-042a5254746d/cancel"
 }
 ```
 
@@ -2061,7 +2061,7 @@ Tier 0, nothing earned, and the ladder the app shows progress against. `pointsTo
 
 ### Completing an order (demo) credits its points
 
-`PUT /orders/bd70f6aa-1f5d-4b58-b67b-10e6f26bf906/status` · **Bearer token required** · responds `200`
+`PUT /orders/0f6140df-8cbd-4633-8ead-24a05174d3fb/status` · **Bearer token required** · responds `200`
 
 The only thing that awards points. Re-sending `COMPLETED` credits nothing: the award happens on the transition, and loyalty dedupes on the order reference even if it did.
 
@@ -2077,13 +2077,13 @@ The only thing that awards points. Re-sending `COMPLETED` credits nothing: the a
 
 ```json
 {
-  "id": "bd70f6aa-1f5d-4b58-b67b-10e6f26bf906",
-  "orderRef": "ORD-100122",
+  "id": "0f6140df-8cbd-4633-8ead-24a05174d3fb",
+  "orderRef": "ORD-100160",
   "status": "COMPLETED",
   "failureCode": null,
-  "subtotal": 10000000.0,
+  "subtotal": 29990000.0,
   "shippingFee": 0.0,
-  "total": 10000000.0,
+  "total": 29990000.0,
   "couponCode": null,
   "discount": 0.0,
   "paymentMethod": "COD",
@@ -2099,17 +2099,17 @@ The only thing that awards points. Re-sending `COMPLETED` credits nothing: the a
   },
   "items": [
     {
-      "id": "fb4a376f-5523-4fcd-b51f-a536a54ebf44",
-      "productId": "9c57e463-c2ec-560b-b0ca-c84f6a7a56e7",
-      "productName": "Demo A - 10 triệu",
-      "unitPrice": 10000000.0,
+      "id": "685c4666-fc03-42ec-9d12-65fe172f6ebd",
+      "productId": "34354145-85e1-5538-b6e5-a46656eebaf3",
+      "productName": "Samsung Galaxy S24 Ultra 256GB",
+      "unitPrice": 29990000.0,
       "quantity": 1,
-      "lineTotal": 10000000.0,
-      "thumbnailUrl": "https://picsum.photos/seed/demo-tier-a/600",
+      "lineTotal": 29990000.0,
+      "thumbnailUrl": "https://mindthegapps.com/wp-content/uploads/2023/09/samsung-galaxy-s24-ultra-release-date-and-everything.webp",
       "reviewed": false
     }
   ],
-  "createdAt": "2026-10-09T08:14:06.411376Z"
+  "createdAt": "2026-12-03T14:44:47.932026Z"
 }
 ```
 
@@ -2118,16 +2118,16 @@ The only thing that awards points. Re-sending `COMPLETED` credits nothing: the a
 
 `GET /loyalty/me` · **Bearer token required** · responds `200`
 
-10.000.000đ of goods earned 10.000 points, which is tier 1.
+29.990.000đ of goods earned 29.990 points, which is tier 1 — and leaves it 10 points short of tier 2.
 
 **Response**
 
 ```json
 {
-  "lifetimePoints": 10000,
-  "balance": 10000,
+  "lifetimePoints": 29990,
+  "balance": 29990,
   "tier": 1,
-  "pointsToNextTier": 20000,
+  "pointsToNextTier": 10,
   "tiers": [
     {
       "tier": 1,
@@ -2160,10 +2160,10 @@ One voucher per tier reached, ever. `consumedAt` is null until it is spent; a ca
 ```json
 [
   {
-    "code": "TIER1-AQ4XUDZZ",
+    "code": "TIER1-E87SGAYJ",
     "tier": 1,
     "discountPercent": 10,
-    "issuedAt": "2026-10-09T08:14:06.441245Z",
+    "issuedAt": "2026-12-03T14:44:47.994869Z",
     "expiresAt": null,
     "consumedAt": null
   }
@@ -2241,12 +2241,12 @@ Spends the points and returns the code. Claiming never changes the lifetime tota
 
 ```json
 {
-  "redemptionId": "16c15310-a38f-45cf-be6d-5d42aa591ada",
-  "code": "GIFT-G53Y-ZDS3",
+  "redemptionId": "4b313614-6700-4770-a386-22f2aeacc898",
+  "code": "GIFT-7JU3-JZEN",
   "giftName": "Ốp lưng silicon",
   "pointsSpent": 500,
-  "balanceAfter": 9500,
-  "claimedAt": "2026-10-09T08:14:06.467653264Z"
+  "balanceAfter": 29490,
+  "claimedAt": "2026-12-03T14:44:48.043047382Z"
 }
 ```
 
@@ -2261,10 +2261,10 @@ One per customer per gift, enforced by a UNIQUE rather than a read-then-write, s
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:06.477700430Z",
+  "timestamp": "2026-12-03T14:44:48.062048798Z",
   "status": 409,
   "code": "GIFT_ALREADY_CLAIMED",
-  "message": "User 3c609e3d-4bf2-4897-aa66-e1e6e363ceec already claimed gift ce2eb2ca-a432-5d29-9755-1f4f1abf2a14",
+  "message": "User 8b7781a3-2162-43dc-bfa8-44da97ef13e9 already claimed gift ce2eb2ca-a432-5d29-9755-1f4f1abf2a14",
   "path": "/loyalty/gifts/ce2eb2ca-a432-5d29-9755-1f4f1abf2a14/claim"
 }
 ```
@@ -2280,7 +2280,7 @@ Refused before anything is written: no points spent, no stock moved.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:06.483783264Z",
+  "timestamp": "2026-12-03T14:44:48.076486799Z",
   "status": 409,
   "code": "TIER_TOO_LOW",
   "message": "Gift 5a895aa7-839d-5f07-9729-7f3a68806ac1 needs tier 3, customer is tier 1",
@@ -2300,12 +2300,12 @@ Where the customer reads the code back. Newest first, and never expires.
 ```json
 [
   {
-    "redemptionId": "16c15310-a38f-45cf-be6d-5d42aa591ada",
-    "code": "GIFT-G53Y-ZDS3",
+    "redemptionId": "4b313614-6700-4770-a386-22f2aeacc898",
+    "code": "GIFT-7JU3-JZEN",
     "giftName": "Ốp lưng silicon",
     "imageUrl": "https://picsum.photos/seed/op-lung-silicon/400",
     "pointsSpent": 500,
-    "claimedAt": "2026-10-09T08:14:06.467653Z"
+    "claimedAt": "2026-12-03T14:44:48.043047Z"
   }
 ]
 ```
@@ -2322,7 +2322,7 @@ Where the customer reads the code back. Newest first, and never expires.
 ```json
 {
   "orderRef": "ORD-100001",
-  "userId": "d36bf880-2880-4c91-80ad-33d278b30395",
+  "userId": "ae21bc44-4048-4bb7-b32b-02eea8f89838",
   "amountSpent": 99000000
 }
 ```
@@ -2331,11 +2331,11 @@ Where the customer reads the code back. Newest first, and never expires.
 
 ```json
 {
-  "timestamp": "2026-10-09T08:14:06.493+00:00",
+  "timestamp": "2026-12-03T14:44:48.092+00:00",
   "path": "/api/loyalty/points",
   "status": 404,
   "error": "Not Found",
-  "requestId": "c2b62a59-17299"
+  "requestId": "d1486945-1416"
 }
 ```
 

@@ -126,7 +126,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"password\": \"password1\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"password\": \"password1\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -143,7 +143,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"userId\": \"cfc8f161-a292-4367-904e-b0e3312a1fef\",\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"verificationRequired\": true\n}"
+              "body": "{\n  \"userId\": \"2343a672-f448-4da6-81c9-276ae6918580\",\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"verificationRequired\": true\n}"
             },
             {
               "name": "409 Email already exists",
@@ -172,7 +172,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"password\": \"password1\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"password\": \"password1\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -189,7 +189,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.324786377Z\",\n  \"status\": 409,\n  \"code\": \"EMAIL_ALREADY_EXISTS\",\n  \"message\": \"An account with this email already exists\",\n  \"path\": \"/auth/register\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:14.945721797Z\",\n  \"status\": 409,\n  \"code\": \"EMAIL_ALREADY_EXISTS\",\n  \"message\": \"An account with this email already exists\",\n  \"path\": \"/auth/register\"\n}"
             },
             {
               "name": "400 Validation error",
@@ -235,7 +235,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.331845252Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Request validation failed\",\n  \"path\": \"/auth/register\",\n  \"fieldErrors\": {\n    \"fullName\": \"must not be blank\",\n    \"phone\": \"must be 9-11 digits\",\n    \"email\": \"must be a well-formed email address\"\n  }\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:14.953732047Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Request validation failed\",\n  \"path\": \"/auth/register\",\n  \"fieldErrors\": {\n    \"fullName\": \"must not be blank\",\n    \"phone\": \"must be 9-11 digits\",\n    \"email\": \"must be a well-formed email address\"\n  }\n}"
             }
           ]
         },
@@ -305,7 +305,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"password\": \"password1\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"password\": \"password1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -322,7 +322,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJjZmM4ZjE2MS1hMjkyLTQzNjctOTA0ZS1iMGUzMzEyYTFmZWYiLCJlbWFpbCI6ImZlLWRlbW8tZTQ2NDllQHRlY2hpZXMudm4iLCJpYXQiOjE3OTE1MzM2NTEsImV4cCI6MTc5NDEyNTY1MX0.ZAmSOVhYtBFd-vUVwhX-16NK9rvrqolAvO6u2MxEgmeICaiuPfb1X78Kstz1hor0\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 2592000,\n  \"user\": {\n    \"id\": \"cfc8f161-a292-4367-904e-b0e3312a1fef\",\n    \"email\": \"fe-demo-e4649e@techies.vn\",\n    \"fullName\": \"Nguyen Van A\",\n    \"phone\": \"0901234567\",\n    \"avatarUrl\": null\n  }\n}"
+              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIyMzQzYTY3Mi1mNDQ4LTRkYTYtODFjOS0yNzZhZTY5MTg1ODAiLCJlbWFpbCI6ImZlLWRlbW8tNzEzNmI3QHRlY2hpZXMudm4iLCJpYXQiOjE3OTYzMDkwNTUsImV4cCI6MTc5ODkwMTA1NX0.oBRc6H3A38T_ShCQuvnu0mxFZBW01Jn1raIA8Rum0UreBjewotlg2I2UANnUo-cB\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 2592000,\n  \"user\": {\n    \"id\": \"2343a672-f448-4da6-81c9-276ae6918580\",\n    \"email\": \"fe-demo-7136b7@techies.vn\",\n    \"fullName\": \"Nguyen Van A\",\n    \"phone\": \"0901234567\",\n    \"avatarUrl\": null\n  }\n}"
             },
             {
               "name": "401 Invalid credentials",
@@ -351,7 +351,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"password\": \"wrongpassword1\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"password\": \"wrongpassword1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -368,7 +368,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.910564794Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_CREDENTIALS\",\n  \"message\": \"Email or password is incorrect\",\n  \"path\": \"/auth/login\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:15.631393547Z\",\n  \"status\": 401,\n  \"code\": \"INVALID_CREDENTIALS\",\n  \"message\": \"Email or password is incorrect\",\n  \"path\": \"/auth/login\"\n}"
             },
             {
               "name": "403 Not yet verified",
@@ -397,7 +397,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"password\": \"password1\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"password\": \"password1\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -414,7 +414,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.418744502Z\",\n  \"status\": 403,\n  \"code\": \"EMAIL_NOT_VERIFIED\",\n  \"message\": \"Tài khoản chưa được xác thực. Vui lòng nhập mã đã gửi tới email của bạn\",\n  \"path\": \"/auth/login\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:15.037731714Z\",\n  \"status\": 403,\n  \"code\": \"EMAIL_NOT_VERIFIED\",\n  \"message\": \"Tài khoản chưa được xác thực. Vui lòng nhập mã đã gửi tới email của bạn\",\n  \"path\": \"/auth/login\"\n}"
             }
           ],
           "event": [
@@ -500,7 +500,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"code\": \"123456\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"code\": \"123456\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -517,7 +517,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJjZmM4ZjE2MS1hMjkyLTQzNjctOTA0ZS1iMGUzMzEyYTFmZWYiLCJlbWFpbCI6ImZlLWRlbW8tZTQ2NDllQHRlY2hpZXMudm4iLCJpYXQiOjE3OTE1MzM2NTEsImV4cCI6MTc5NDEyNTY1MX0.ZAmSOVhYtBFd-vUVwhX-16NK9rvrqolAvO6u2MxEgmeICaiuPfb1X78Kstz1hor0\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 2592000,\n  \"user\": {\n    \"id\": \"cfc8f161-a292-4367-904e-b0e3312a1fef\",\n    \"email\": \"fe-demo-e4649e@techies.vn\",\n    \"fullName\": \"Nguyen Van A\",\n    \"phone\": \"0901234567\",\n    \"avatarUrl\": null\n  }\n}"
+              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIyMzQzYTY3Mi1mNDQ4LTRkYTYtODFjOS0yNzZhZTY5MTg1ODAiLCJlbWFpbCI6ImZlLWRlbW8tNzEzNmI3QHRlY2hpZXMudm4iLCJpYXQiOjE3OTYzMDkwNTUsImV4cCI6MTc5ODkwMTA1NX0.oBRc6H3A38T_ShCQuvnu0mxFZBW01Jn1raIA8Rum0UreBjewotlg2I2UANnUo-cB\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 2592000,\n  \"user\": {\n    \"id\": \"2343a672-f448-4da6-81c9-276ae6918580\",\n    \"email\": \"fe-demo-7136b7@techies.vn\",\n    \"fullName\": \"Nguyen Van A\",\n    \"phone\": \"0901234567\",\n    \"avatarUrl\": null\n  }\n}"
             },
             {
               "name": "400 Wrong code",
@@ -546,7 +546,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"code\": \"000000\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"code\": \"000000\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -563,7 +563,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.595408460Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_VERIFICATION_CODE\",\n  \"message\": \"Mã xác thực không đúng\",\n  \"path\": \"/auth/verify-email\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:15.301559589Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_VERIFICATION_CODE\",\n  \"message\": \"Mã xác thực không đúng\",\n  \"path\": \"/auth/verify-email\"\n}"
             }
           ],
           "event": [
@@ -649,7 +649,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-reset-8796a9@techies.vn\",\n  \"purpose\": \"PASSWORD_RESET\"\n}",
+                  "raw": "{\n  \"email\": \"fe-reset-0562a1@techies.vn\",\n  \"purpose\": \"PASSWORD_RESET\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -695,7 +695,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"purpose\": \"REGISTRATION\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"purpose\": \"REGISTRATION\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -712,7 +712,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:11.428101377Z\",\n  \"status\": 429,\n  \"code\": \"VERIFICATION_CODE_REQUESTED_TOO_SOON\",\n  \"message\": \"Vui lòng đợi 59 giây trước khi yêu cầu mã mới\",\n  \"path\": \"/auth/resend-otp\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:15.047572047Z\",\n  \"status\": 429,\n  \"code\": \"VERIFICATION_CODE_REQUESTED_TOO_SOON\",\n  \"message\": \"Vui lòng đợi 59 giây trước khi yêu cầu mã mới\",\n  \"path\": \"/auth/resend-otp\"\n}"
             },
             {
               "name": "204 Unknown address, nothing sent",
@@ -828,7 +828,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\"\n}",
+                  "raw": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -845,7 +845,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"exists\": true\n}"
+              "body": "{\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"exists\": true\n}"
             },
             {
               "name": "200 not registered",
@@ -961,7 +961,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-reset-8796a9@techies.vn\",\n  \"code\": \"123456\",\n  \"newPassword\": \"newpassword9\"\n}",
+                  "raw": "{\n  \"email\": \"fe-reset-0562a1@techies.vn\",\n  \"code\": \"123456\",\n  \"newPassword\": \"newpassword9\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1007,7 +1007,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"fe-reset-8796a9@techies.vn\",\n  \"code\": \"000000\",\n  \"newPassword\": \"newpassword9\"\n}",
+                  "raw": "{\n  \"email\": \"fe-reset-0562a1@techies.vn\",\n  \"code\": \"000000\",\n  \"newPassword\": \"newpassword9\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1024,7 +1024,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:12.568205377Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_VERIFICATION_CODE\",\n  \"message\": \"Mã xác thực không đúng hoặc đã được sử dụng\",\n  \"path\": \"/auth/reset-password\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.269895381Z\",\n  \"status\": 400,\n  \"code\": \"INVALID_VERIFICATION_CODE\",\n  \"message\": \"Mã xác thực không đúng hoặc đã được sử dụng\",\n  \"path\": \"/auth/reset-password\"\n}"
             }
           ]
         }
@@ -1096,7 +1096,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": \"621a9347-0b52-58d5-ba30-9c524079231d\",\n    \"name\": \"Điện thoại\",\n    \"slug\": \"dien-thoai\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/42/305658/iphone-15-pro-max-blue-thumbnew-600x600.jpg\",\n    \"displayOrder\": 1\n  },\n  {\n    \"id\": \"1cf6c2ff-e4cd-50c1-bcb8-39c22a711b9b\",\n    \"name\": \"Laptop\",\n    \"slug\": \"laptop\",\n    \"imageUrl\": \"https://www.apple.com/newsroom/images/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/article/Apple-MacBook-Pro-top-view-231030_big.jpg.large_2x.jpg\",\n    \"displayOrder\": 2\n  },\n  {\n    \"id\": \"155c3f45-7376-54b8-8fe4-9859afd0cd8e\",\n    \"name\": \"Máy tính bảng\",\n    \"slug\": \"tablet\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/522/325513/ipad-pro-11-inch-m4-wifi-sliver-thumb-600x600.jpg\",\n    \"displayOrder\": 3\n  },\n  {\n    \"id\": \"3a8e7aee-9455-52a3-be9a-3790e375821a\",\n    \"name\": \"Tai nghe\",\n    \"slug\": \"tai-nghe\",\n    \"imageUrl\": \"https://images.ctfassets.net/javen7msabdh/7Jo3yt8L1EKkGWPe8gK8tK/ba408004ee0cd7fc35126aba4ead321a/major-v-cream-front-desktop-1.jpeg?w=1200&fm=jpg&q=85\",\n    \"displayOrder\": 4\n  },\n  {\n    \"id\": \"5e8b4230-0d61-5f2b-a468-5499e8e7331b\",\n    \"name\": \"Đồng hồ thông minh\",\n    \"slug\": \"dong-ho-thong-minh\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/7077/310858/samsung-galaxy-watch6-classic-47-mm-bac-ksp-600x600.jpg\",\n    \"displayOrder\": 5\n  },\n  {\n    \"id\": \"cec6d4cc-9d78-55d8-aaf7-35d3bcf87a9f\",\n    \"name\": \"Phụ kiện\",\n    \"slug\": \"phu-kien\",\n    \"imageUrl\": \"https://cdn.shopify.com/s/files/1/0493/9834/9974/products/A2663111-Anker_715_Charger_Nano_II_65W.png?v=1767756360\",\n    \"displayOrder\": 6\n  },\n  {\n    \"id\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n    \"name\": \"Tivi\",\n    \"slug\": \"tivi\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n    \"displayOrder\": 7\n  },\n  {\n    \"id\": \"b300e933-d9b2-5527-8dae-ffd8abd6cd0f\",\n    \"name\": \"Máy tính để bàn\",\n    \"slug\": \"may-tinh-de-ban\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/p/c/pc-cps-gaming-g1-amd-1253.png\",\n    \"displayOrder\": 8\n  },\n  {\n    \"id\": \"b3c7ffd4-af74-5471-8d98-eb1865f5241c\",\n    \"name\": \"Âm thanh\",\n    \"slug\": \"am-thanh\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/r/group_146_3_.png\",\n    \"displayOrder\": 9\n  },\n  {\n    \"id\": \"b1f38776-76d4-548b-81fa-f7f5bcd586f4\",\n    \"name\": \"Tủ lạnh\",\n    \"slug\": \"tu-lanh\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/_/t_l_nh_23_.png\",\n    \"displayOrder\": 10\n  },\n  {\n    \"id\": \"2ac73eb3-4007-5de9-a602-5390c65018f0\",\n    \"name\": \"Máy giặt\",\n    \"slug\": \"may-giat\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/m/_/m_y_c_o_r_u_14_11_.png\",\n    \"displayOrder\": 11\n  },\n  {\n    \"id\": \"4ef9d6be-fda4-514d-871f-3cb98fd5762b\",\n    \"name\": \"Demo\",\n    \"slug\": \"demo\",\n    \"imageUrl\": \"https://picsum.photos/seed/demo/400\",\n    \"displayOrder\": 99\n  }\n]"
+              "body": "[\n  {\n    \"id\": \"621a9347-0b52-58d5-ba30-9c524079231d\",\n    \"name\": \"Điện thoại\",\n    \"slug\": \"dien-thoai\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/42/305658/iphone-15-pro-max-blue-thumbnew-600x600.jpg\",\n    \"displayOrder\": 1\n  },\n  {\n    \"id\": \"1cf6c2ff-e4cd-50c1-bcb8-39c22a711b9b\",\n    \"name\": \"Laptop\",\n    \"slug\": \"laptop\",\n    \"imageUrl\": \"https://www.apple.com/newsroom/images/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/article/Apple-MacBook-Pro-top-view-231030_big.jpg.large_2x.jpg\",\n    \"displayOrder\": 2\n  },\n  {\n    \"id\": \"155c3f45-7376-54b8-8fe4-9859afd0cd8e\",\n    \"name\": \"Máy tính bảng\",\n    \"slug\": \"tablet\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/522/325513/ipad-pro-11-inch-m4-wifi-sliver-thumb-600x600.jpg\",\n    \"displayOrder\": 3\n  },\n  {\n    \"id\": \"3a8e7aee-9455-52a3-be9a-3790e375821a\",\n    \"name\": \"Tai nghe\",\n    \"slug\": \"tai-nghe\",\n    \"imageUrl\": \"https://images.ctfassets.net/javen7msabdh/7Jo3yt8L1EKkGWPe8gK8tK/ba408004ee0cd7fc35126aba4ead321a/major-v-cream-front-desktop-1.jpeg?w=1200&fm=jpg&q=85\",\n    \"displayOrder\": 4\n  },\n  {\n    \"id\": \"5e8b4230-0d61-5f2b-a468-5499e8e7331b\",\n    \"name\": \"Đồng hồ thông minh\",\n    \"slug\": \"dong-ho-thong-minh\",\n    \"imageUrl\": \"https://cdn.tgdd.vn/Products/Images/7077/310858/samsung-galaxy-watch6-classic-47-mm-bac-ksp-600x600.jpg\",\n    \"displayOrder\": 5\n  },\n  {\n    \"id\": \"cec6d4cc-9d78-55d8-aaf7-35d3bcf87a9f\",\n    \"name\": \"Phụ kiện\",\n    \"slug\": \"phu-kien\",\n    \"imageUrl\": \"https://cdn.shopify.com/s/files/1/0493/9834/9974/products/A2663111-Anker_715_Charger_Nano_II_65W.png?v=1767756360\",\n    \"displayOrder\": 6\n  },\n  {\n    \"id\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n    \"name\": \"Tivi\",\n    \"slug\": \"tivi\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n    \"displayOrder\": 7\n  },\n  {\n    \"id\": \"b300e933-d9b2-5527-8dae-ffd8abd6cd0f\",\n    \"name\": \"Máy tính để bàn\",\n    \"slug\": \"may-tinh-de-ban\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/p/c/pc-cps-gaming-g1-amd-1253.png\",\n    \"displayOrder\": 8\n  },\n  {\n    \"id\": \"b3c7ffd4-af74-5471-8d98-eb1865f5241c\",\n    \"name\": \"Âm thanh\",\n    \"slug\": \"am-thanh\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/r/group_146_3_.png\",\n    \"displayOrder\": 9\n  },\n  {\n    \"id\": \"b1f38776-76d4-548b-81fa-f7f5bcd586f4\",\n    \"name\": \"Tủ lạnh\",\n    \"slug\": \"tu-lanh\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/_/t_l_nh_23_.png\",\n    \"displayOrder\": 10\n  },\n  {\n    \"id\": \"2ac73eb3-4007-5de9-a602-5390c65018f0\",\n    \"name\": \"Máy giặt\",\n    \"slug\": \"may-giat\",\n    \"imageUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/m/_/m_y_c_o_r_u_14_11_.png\",\n    \"displayOrder\": 11\n  }\n]"
             }
           ]
         },
@@ -1183,7 +1183,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"content\": [\n    {\n      \"id\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"slug\": \"smart-tivi-samsung-neo-qled-75qn80f-4k-75-inch-2025\",\n      \"price\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"categoryId\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n      \"categoryName\": \"Tivi\"\n    },\n    {\n      \"id\": \"f02ca688-a95d-5ebe-b6d4-04b5f911504f\",\n      \"name\": \"GIÁ TREO TIVI 32 -75 INCH (C3-FG)\",\n      \"slug\": \"gia-treo-tivi-north-bayou-c3-fg\",\n      \"price\": 350000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/i/gia-treo-tivi-north-bayou-c3-fg.png\",\n      \"categoryId\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n      \"categoryName\": \"Tivi\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 2,\n  \"totalElements\": 63,\n  \"totalPages\": 32\n}"
+              "body": "{\n  \"content\": [\n    {\n      \"id\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"slug\": \"smart-tivi-samsung-neo-qled-75qn80f-4k-75-inch-2025\",\n      \"price\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"categoryId\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n      \"categoryName\": \"Tivi\"\n    },\n    {\n      \"id\": \"f02ca688-a95d-5ebe-b6d4-04b5f911504f\",\n      \"name\": \"GIÁ TREO TIVI 32 -75 INCH (C3-FG)\",\n      \"slug\": \"gia-treo-tivi-north-bayou-c3-fg\",\n      \"price\": 350000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/i/gia-treo-tivi-north-bayou-c3-fg.png\",\n      \"categoryId\": \"13df1ea8-f30d-553f-a03c-7af6c0e0d2f4\",\n      \"categoryName\": \"Tivi\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 2,\n  \"totalElements\": 60,\n  \"totalPages\": 30\n}"
             }
           ],
           "event": [
@@ -1372,13 +1372,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/products/6d176797-4d0a-475b-81aa-f2b69ecf2f6d",
+                  "raw": "{{baseUrl}}/products/b4efd900-b804-4be8-9144-ff75b489ede0",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "products",
-                    "6d176797-4d0a-475b-81aa-f2b69ecf2f6d"
+                    "b4efd900-b804-4be8-9144-ff75b489ede0"
                   ]
                 },
                 "description": ""
@@ -1392,7 +1392,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:12.694999711Z\",\n  \"status\": 404,\n  \"code\": \"PRODUCT_NOT_FOUND\",\n  \"message\": \"Product not found\",\n  \"path\": \"/products/6d176797-4d0a-475b-81aa-f2b69ecf2f6d\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.425682089Z\",\n  \"status\": 404,\n  \"code\": \"PRODUCT_NOT_FOUND\",\n  \"message\": \"Product not found\",\n  \"path\": \"/products/b4efd900-b804-4be8-9144-ff75b489ede0\"\n}"
             }
           ]
         },
@@ -1532,7 +1532,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"cfc8f161-a292-4367-904e-b0e3312a1fef\",\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\",\n  \"avatarUrl\": null\n}"
+              "body": "{\n  \"id\": \"2343a672-f448-4da6-81c9-276ae6918580\",\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"fullName\": \"Nguyen Van A\",\n  \"phone\": \"0901234567\",\n  \"avatarUrl\": null\n}"
             },
             {
               "name": "401 No token",
@@ -1569,7 +1569,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:12.584487836Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHENTICATED\",\n  \"message\": \"Authentication required\",\n  \"path\": \"/api/users/me\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.295084631Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHENTICATED\",\n  \"message\": \"Authentication required\",\n  \"path\": \"/api/users/me\"\n}"
             }
           ]
         },
@@ -1653,7 +1653,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"cfc8f161-a292-4367-904e-b0e3312a1fef\",\n  \"email\": \"fe-demo-e4649e@techies.vn\",\n  \"fullName\": \"Nguyen Van B\",\n  \"phone\": \"0909999999\",\n  \"avatarUrl\": null\n}"
+              "body": "{\n  \"id\": \"2343a672-f448-4da6-81c9-276ae6918580\",\n  \"email\": \"fe-demo-7136b7@techies.vn\",\n  \"fullName\": \"Nguyen Van B\",\n  \"phone\": \"0909999999\",\n  \"avatarUrl\": null\n}"
             }
           ]
         },
@@ -1804,7 +1804,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:12.603712086Z\",\n  \"status\": 400,\n  \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n  \"message\": \"Only PNG and JPEG images are accepted (received 'evil.png')\",\n  \"path\": \"/users/me/avatar\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.325818756Z\",\n  \"status\": 400,\n  \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n  \"message\": \"Only PNG and JPEG images are accepted (received 'evil.png')\",\n  \"path\": \"/users/me/avatar\"\n}"
             },
             {
               "name": "400 Unsupported format",
@@ -1842,7 +1842,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:12.610368461Z\",\n  \"status\": 400,\n  \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n  \"message\": \"Only PNG and JPEG images are accepted (received 'me.gif')\",\n  \"path\": \"/users/me/avatar\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.333626339Z\",\n  \"status\": 400,\n  \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n  \"message\": \"Only PNG and JPEG images are accepted (received 'me.gif')\",\n  \"path\": \"/users/me/avatar\"\n}"
             }
           ]
         },
@@ -1967,7 +1967,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\",\n    \"isDefault\": true\n  }\n]"
+              "body": "[\n  {\n    \"id\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\",\n    \"isDefault\": true\n  }\n]"
             }
           ]
         },
@@ -2049,7 +2049,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"recipientName\": \"Nguyen Van B\",\n  \"phone\": \"0907654321\",\n  \"line1\": \"12 Nguyen Hue\",\n  \"ward\": \"Ben Nghe\",\n  \"district\": \"Quan 1\",\n  \"province\": \"Ho Chi Minh\",\n  \"isDefault\": true\n}"
+              "body": "{\n  \"id\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"recipientName\": \"Nguyen Van B\",\n  \"phone\": \"0907654321\",\n  \"line1\": \"12 Nguyen Hue\",\n  \"ward\": \"Ben Nghe\",\n  \"district\": \"Quan 1\",\n  \"province\": \"Ho Chi Minh\",\n  \"isDefault\": true\n}"
             }
           ],
           "event": [
@@ -2171,7 +2171,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"b0ca6413-7856-483a-9223-e8ecdae3bd02\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 29990000.0,\n  \"itemCount\": 1\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"d9c7df3b-5374-4dcb-81ad-ec381f5e3922\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 29990000.0,\n  \"itemCount\": 1\n}"
             },
             {
               "name": "200 Empty",
@@ -2291,7 +2291,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"b0ca6413-7856-483a-9223-e8ecdae3bd02\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 2,\n      \"lineTotal\": 59980000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 59980000.0,\n  \"itemCount\": 1\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"d9c7df3b-5374-4dcb-81ad-ec381f5e3922\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 2,\n      \"lineTotal\": 59980000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 59980000.0,\n  \"itemCount\": 1\n}"
             }
           ],
           "event": [
@@ -2362,14 +2362,14 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/cart/items/b0ca6413-7856-483a-9223-e8ecdae3bd02",
+                  "raw": "{{baseUrl}}/cart/items/d9c7df3b-5374-4dcb-81ad-ec381f5e3922",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "cart",
                     "items",
-                    "b0ca6413-7856-483a-9223-e8ecdae3bd02"
+                    "d9c7df3b-5374-4dcb-81ad-ec381f5e3922"
                   ]
                 },
                 "description": "",
@@ -2392,7 +2392,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": \"b0ca6413-7856-483a-9223-e8ecdae3bd02\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 29990000.0,\n  \"itemCount\": 1\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"d9c7df3b-5374-4dcb-81ad-ec381f5e3922\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"name\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"available\": 36\n    }\n  ],\n  \"subtotal\": 29990000.0,\n  \"itemCount\": 1\n}"
             }
           ]
         }
@@ -2462,7 +2462,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"addressId\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"paymentMethod\": \"MOCK_CARD\"\n}",
+                  "raw": "{\n  \"addressId\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"paymentMethod\": \"MOCK_CARD\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2479,7 +2479,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n    \"orderRef\": \"ORD-100123\",\n    \"status\": \"AWAITING_PAYMENT\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"307fe4c1-4dda-43b9-b15f-4b24d51d7d45\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n  },\n  \"message\": \"Order placed, complete the payment to confirm it\"\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n    \"orderRef\": \"ORD-100149\",\n    \"status\": \"AWAITING_PAYMENT\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"1e4f3645-98a3-4dcb-86d6-6703edc22d9d\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n  },\n  \"message\": \"Order placed, complete the payment to confirm it\"\n}"
             }
           ],
           "event": [
@@ -2569,13 +2569,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba/payment",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/payment",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba",
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                     "payment"
                   ]
                 },
@@ -2599,7 +2599,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n    \"orderRef\": \"ORD-100123\",\n    \"status\": \"CONFIRMED\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PAID\",\n    \"paymentRef\": \"TXN-DEMO-0001\",\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"307fe4c1-4dda-43b9-b15f-4b24d51d7d45\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n  },\n  \"cartRestore\": null\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n    \"orderRef\": \"ORD-100149\",\n    \"status\": \"CONFIRMED\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PAID\",\n    \"paymentRef\": \"TXN-DEMO-0001\",\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"1e4f3645-98a3-4dcb-86d6-6703edc22d9d\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n  },\n  \"cartRestore\": null\n}"
             }
           ]
         },
@@ -2664,7 +2664,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"addressId\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"paymentMethod\": \"MOCK_CARD\"\n}",
+                  "raw": "{\n  \"addressId\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"paymentMethod\": \"MOCK_CARD\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2681,7 +2681,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"1d19ffd7-44e7-4972-90a3-1b16ebbc1827\",\n    \"orderRef\": \"ORD-100124\",\n    \"status\": \"AWAITING_PAYMENT\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"0541209a-1884-463e-b746-d26cbf96ce9f\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.842121Z\"\n  },\n  \"message\": \"Order placed, complete the payment to confirm it\"\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"57b0ddd2-6621-44ba-a247-3d372e57a7da\",\n    \"orderRef\": \"ORD-100150\",\n    \"status\": \"AWAITING_PAYMENT\",\n    \"failureCode\": null,\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"3a6a6f63-0b7c-4277-975f-484f88fad851\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.689491Z\"\n  },\n  \"message\": \"Order placed, complete the payment to confirm it\"\n}"
             }
           ],
           "event": [
@@ -2771,13 +2771,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/1d19ffd7-44e7-4972-90a3-1b16ebbc1827/payment",
+                  "raw": "{{baseUrl}}/orders/57b0ddd2-6621-44ba-a247-3d372e57a7da/payment",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "1d19ffd7-44e7-4972-90a3-1b16ebbc1827",
+                    "57b0ddd2-6621-44ba-a247-3d372e57a7da",
                     "payment"
                   ]
                 },
@@ -2801,7 +2801,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"1d19ffd7-44e7-4972-90a3-1b16ebbc1827\",\n    \"orderRef\": \"ORD-100124\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"PAYMENT_FAILED\",\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"DECLINED\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"0541209a-1884-463e-b746-d26cbf96ce9f\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.842121Z\"\n  },\n  \"cartRestore\": {\n    \"linesReturned\": 1,\n    \"unavailable\": []\n  }\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"57b0ddd2-6621-44ba-a247-3d372e57a7da\",\n    \"orderRef\": \"ORD-100150\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"PAYMENT_FAILED\",\n    \"subtotal\": 29990000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 29990000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"MOCK_CARD\",\n    \"paymentStatus\": \"DECLINED\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"3a6a6f63-0b7c-4277-975f-484f88fad851\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.689491Z\"\n  },\n  \"cartRestore\": {\n    \"linesReturned\": 1,\n    \"unavailable\": []\n  }\n}"
             }
           ]
         },
@@ -2866,7 +2866,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"addressId\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"paymentMethod\": \"COD\"\n}",
+                  "raw": "{\n  \"addressId\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"paymentMethod\": \"COD\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2883,7 +2883,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"feb34835-daf5-44b4-a10a-2625484d2f14\",\n    \"orderRef\": \"ORD-100125\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"OUT_OF_STOCK\",\n    \"subtotal\": 43980000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 43980000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"COD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"90ea9cfb-e958-4ec9-9822-589ea103a5f5\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      },\n      {\n        \"id\": \"557fcd12-9b91-4a37-af82-efcd92ca0521\",\n        \"productId\": \"b9606e9b-ec51-5d2a-b26e-fd1466cb8bf8\",\n        \"productName\": \"MSI Modern 14 C13M\",\n        \"unitPrice\": 13990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 13990000.0,\n        \"thumbnailUrl\": \"https://placehold.co/600x600/312e81/ffffff/png?text=MSI+Modern+14+C13M\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.915922Z\"\n  },\n  \"message\": \"Some items are no longer in stock\"\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"c4dac76d-0a46-4ff1-aa31-cc44586f8972\",\n    \"orderRef\": \"ORD-100151\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"OUT_OF_STOCK\",\n    \"subtotal\": 43980000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 43980000.0,\n    \"couponCode\": null,\n    \"discount\": 0.0,\n    \"paymentMethod\": \"COD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"7521fe0b-dddd-4cc1-92e5-b29859578bff\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 29990000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      },\n      {\n        \"id\": \"464ae3cd-b18a-4893-a08e-e0bd82e97c69\",\n        \"productId\": \"b9606e9b-ec51-5d2a-b26e-fd1466cb8bf8\",\n        \"productName\": \"MSI Modern 14 C13M\",\n        \"unitPrice\": 13990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 13990000.0,\n        \"thumbnailUrl\": \"https://placehold.co/600x600/312e81/ffffff/png?text=MSI+Modern+14+C13M\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.825782Z\"\n  },\n  \"message\": \"Some items are no longer in stock\"\n}"
             }
           ],
           "event": [
@@ -3028,7 +3028,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"addressId\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"paymentMethod\": \"COD\",\n  \"couponCode\": \"FREESHIP30K\"\n}",
+                  "raw": "{\n  \"addressId\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"paymentMethod\": \"COD\",\n  \"couponCode\": \"FREESHIP30K\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3045,7 +3045,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"order\": {\n    \"id\": \"b45d9c20-075b-448f-8ba3-4afb846ddbe8\",\n    \"orderRef\": \"ORD-100126\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"OUT_OF_STOCK\",\n    \"subtotal\": 73970000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 73940000.0,\n    \"couponCode\": \"FREESHIP30K\",\n    \"discount\": 30000.0,\n    \"paymentMethod\": \"COD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"11f43952-fa78-4cf1-933c-400d3fda49f3\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 2,\n        \"lineTotal\": 59980000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      },\n      {\n        \"id\": \"5d685b30-ec87-44e8-ab0e-672649f97843\",\n        \"productId\": \"b9606e9b-ec51-5d2a-b26e-fd1466cb8bf8\",\n        \"productName\": \"MSI Modern 14 C13M\",\n        \"unitPrice\": 13990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 13990000.0,\n        \"thumbnailUrl\": \"https://placehold.co/600x600/312e81/ffffff/png?text=MSI+Modern+14+C13M\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-10-09T08:14:12.958753Z\"\n  },\n  \"message\": \"Some items are no longer in stock\"\n}"
+              "body": "{\n  \"order\": {\n    \"id\": \"e42ca05a-217b-488a-b404-080843a6027d\",\n    \"orderRef\": \"ORD-100152\",\n    \"status\": \"FAILED\",\n    \"failureCode\": \"OUT_OF_STOCK\",\n    \"subtotal\": 73970000.0,\n    \"shippingFee\": 0.0,\n    \"total\": 73940000.0,\n    \"couponCode\": \"FREESHIP30K\",\n    \"discount\": 30000.0,\n    \"paymentMethod\": \"COD\",\n    \"paymentStatus\": \"PENDING\",\n    \"paymentRef\": null,\n    \"shippingAddress\": {\n      \"recipientName\": \"Nguyen Van B\",\n      \"phone\": \"0907654321\",\n      \"line1\": \"12 Nguyen Hue\",\n      \"ward\": \"Ben Nghe\",\n      \"district\": \"Quan 1\",\n      \"province\": \"Ho Chi Minh\"\n    },\n    \"items\": [\n      {\n        \"id\": \"69296ada-248c-42ff-be0d-d8e8ad272daf\",\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"unitPrice\": 29990000.0,\n        \"quantity\": 2,\n        \"lineTotal\": 59980000.0,\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"reviewed\": false\n      },\n      {\n        \"id\": \"685c315e-667e-4d3c-8fc7-a78c6be01212\",\n        \"productId\": \"b9606e9b-ec51-5d2a-b26e-fd1466cb8bf8\",\n        \"productName\": \"MSI Modern 14 C13M\",\n        \"unitPrice\": 13990000.0,\n        \"quantity\": 1,\n        \"lineTotal\": 13990000.0,\n        \"thumbnailUrl\": \"https://placehold.co/600x600/312e81/ffffff/png?text=MSI+Modern+14+C13M\",\n        \"reviewed\": false\n      }\n    ],\n    \"createdAt\": \"2026-12-03T14:44:16.900698Z\"\n  },\n  \"message\": \"Some items are no longer in stock\"\n}"
             }
           ],
           "event": [
@@ -3144,7 +3144,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"addressId\": \"6ec91903-1a83-4f85-9eed-764e55441348\",\n  \"paymentMethod\": \"COD\",\n  \"couponCode\": \"EXPIRED100K\"\n}",
+                  "raw": "{\n  \"addressId\": \"7b33d308-6985-4ec4-9263-59115260a072\",\n  \"paymentMethod\": \"COD\",\n  \"couponCode\": \"EXPIRED100K\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3161,7 +3161,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.017272002Z\",\n  \"status\": 409,\n  \"code\": \"COUPON_NOT_APPLICABLE\",\n  \"message\": \"Coupon 'EXPIRED100K' is no longer available\",\n  \"path\": \"/checkout\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.984345006Z\",\n  \"status\": 409,\n  \"code\": \"COUPON_NOT_APPLICABLE\",\n  \"message\": \"Coupon 'EXPIRED100K' is no longer available\",\n  \"path\": \"/checkout\"\n}"
             }
           ],
           "event": [
@@ -3242,20 +3242,20 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/b45d9c20-075b-448f-8ba3-4afb846ddbe8/reviews",
+                  "raw": "{{baseUrl}}/orders/e42ca05a-217b-488a-b404-080843a6027d/reviews",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "b45d9c20-075b-448f-8ba3-4afb846ddbe8",
+                    "e42ca05a-217b-488a-b404-080843a6027d",
                     "reviews"
                   ]
                 },
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"reviews\": [\n    {\n      \"orderItemId\": \"11f43952-fa78-4cf1-933c-400d3fda49f3\",\n      \"rating\": 5,\n      \"comment\": \"Sản phẩm tốt, giao hàng nhanh.\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"reviews\": [\n    {\n      \"orderItemId\": \"69296ada-248c-42ff-be0d-d8e8ad272daf\",\n      \"rating\": 5,\n      \"comment\": \"Sản phẩm tốt, giao hàng nhanh.\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3272,7 +3272,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.030447544Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_REVIEWABLE\",\n  \"message\": \"An order in status FAILED cannot be reviewed\",\n  \"path\": \"/orders/b45d9c20-075b-448f-8ba3-4afb846ddbe8/reviews\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:16.999500840Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_REVIEWABLE\",\n  \"message\": \"An order in status FAILED cannot be reviewed\",\n  \"path\": \"/orders/e42ca05a-217b-488a-b404-080843a6027d/reviews\"\n}"
             }
           ]
         },
@@ -3328,20 +3328,20 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/b45d9c20-075b-448f-8ba3-4afb846ddbe8/reviews",
+                  "raw": "{{baseUrl}}/orders/e42ca05a-217b-488a-b404-080843a6027d/reviews",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "b45d9c20-075b-448f-8ba3-4afb846ddbe8",
+                    "e42ca05a-217b-488a-b404-080843a6027d",
                     "reviews"
                   ]
                 },
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"reviews\": [\n    {\n      \"orderItemId\": \"11f43952-fa78-4cf1-933c-400d3fda49f3\",\n      \"rating\": 1,\n      \"comment\": \"lần hai\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"reviews\": [\n    {\n      \"orderItemId\": \"69296ada-248c-42ff-be0d-d8e8ad272daf\",\n      \"rating\": 1,\n      \"comment\": \"lần hai\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3358,7 +3358,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.038632711Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_REVIEWABLE\",\n  \"message\": \"An order in status FAILED cannot be reviewed\",\n  \"path\": \"/orders/b45d9c20-075b-448f-8ba3-4afb846ddbe8/reviews\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.006073215Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_REVIEWABLE\",\n  \"message\": \"An order in status FAILED cannot be reviewed\",\n  \"path\": \"/orders/e42ca05a-217b-488a-b404-080843a6027d/reviews\"\n}"
             }
           ]
         },
@@ -3575,13 +3575,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/products/b6f87b01-d775-5c86-b8cf-4833bbdd452f/review-summary",
+                  "raw": "{{baseUrl}}/products/f02ca688-a95d-5ebe-b6d4-04b5f911504f/review-summary",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "products",
-                    "b6f87b01-d775-5c86-b8cf-4833bbdd452f",
+                    "f02ca688-a95d-5ebe-b6d4-04b5f911504f",
                     "review-summary"
                   ]
                 },
@@ -3667,7 +3667,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"lifetimePoints\": 10000,\n  \"balance\": 10000,\n  \"tier\": 1,\n  \"pointsToNextTier\": 20000,\n  \"tiers\": [\n    {\n      \"tier\": 1,\n      \"thresholdPoints\": 10000,\n      \"discountPercent\": 10\n    },\n    {\n      \"tier\": 2,\n      \"thresholdPoints\": 30000,\n      \"discountPercent\": 30\n    },\n    {\n      \"tier\": 3,\n      \"thresholdPoints\": 60000,\n      \"discountPercent\": 50\n    }\n  ]\n}"
+              "body": "{\n  \"lifetimePoints\": 29990,\n  \"balance\": 29990,\n  \"tier\": 1,\n  \"pointsToNextTier\": 10,\n  \"tiers\": [\n    {\n      \"tier\": 1,\n      \"thresholdPoints\": 10000,\n      \"discountPercent\": 10\n    },\n    {\n      \"tier\": 2,\n      \"thresholdPoints\": 30000,\n      \"discountPercent\": 30\n    },\n    {\n      \"tier\": 3,\n      \"thresholdPoints\": 60000,\n      \"discountPercent\": 50\n    }\n  ]\n}"
             }
           ]
         },
@@ -3799,7 +3799,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"code\": \"TIER1-3E47XWRS\",\n    \"tier\": 1,\n    \"discountPercent\": 10,\n    \"issuedAt\": \"2026-10-09T08:14:13.565335Z\",\n    \"expiresAt\": null,\n    \"consumedAt\": null\n  }\n]"
+              "body": "[\n  {\n    \"code\": \"TIER1-XHAER3FA\",\n    \"tier\": 1,\n    \"discountPercent\": 10,\n    \"issuedAt\": \"2026-12-03T14:44:17.751750Z\",\n    \"expiresAt\": null,\n    \"consumedAt\": null\n  }\n]"
             }
           ]
         },
@@ -3948,7 +3948,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"redemptionId\": \"b8fd8958-b080-4424-8db4-8064514c46fd\",\n  \"code\": \"GIFT-4CKN-TFBD\",\n  \"giftName\": \"Ốp lưng silicon\",\n  \"pointsSpent\": 500,\n  \"balanceAfter\": 9500,\n  \"claimedAt\": \"2026-10-09T08:14:13.590487753Z\"\n}"
+              "body": "{\n  \"redemptionId\": \"fdf45c8b-b95d-40b9-b201-665955c90892\",\n  \"code\": \"GIFT-69QG-JEUQ\",\n  \"giftName\": \"Ốp lưng silicon\",\n  \"pointsSpent\": 500,\n  \"balanceAfter\": 29490,\n  \"claimedAt\": \"2026-12-03T14:44:17.807724673Z\"\n}"
             }
           ]
         },
@@ -4018,7 +4018,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.603302294Z\",\n  \"status\": 409,\n  \"code\": \"GIFT_ALREADY_CLAIMED\",\n  \"message\": \"User 92f6fa04-74d1-48ad-a745-2a530ce2530d already claimed gift ce2eb2ca-a432-5d29-9755-1f4f1abf2a14\",\n  \"path\": \"/loyalty/gifts/ce2eb2ca-a432-5d29-9755-1f4f1abf2a14/claim\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.824791340Z\",\n  \"status\": 409,\n  \"code\": \"GIFT_ALREADY_CLAIMED\",\n  \"message\": \"User a2635505-a78b-4bef-8355-663ca91c013a already claimed gift ce2eb2ca-a432-5d29-9755-1f4f1abf2a14\",\n  \"path\": \"/loyalty/gifts/ce2eb2ca-a432-5d29-9755-1f4f1abf2a14/claim\"\n}"
             }
           ]
         },
@@ -4088,7 +4088,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.608992878Z\",\n  \"status\": 409,\n  \"code\": \"TIER_TOO_LOW\",\n  \"message\": \"Gift 5a895aa7-839d-5f07-9729-7f3a68806ac1 needs tier 3, customer is tier 1\",\n  \"path\": \"/loyalty/gifts/5a895aa7-839d-5f07-9729-7f3a68806ac1/claim\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.838780673Z\",\n  \"status\": 409,\n  \"code\": \"TIER_TOO_LOW\",\n  \"message\": \"Gift 5a895aa7-839d-5f07-9729-7f3a68806ac1 needs tier 3, customer is tier 1\",\n  \"path\": \"/loyalty/gifts/5a895aa7-839d-5f07-9729-7f3a68806ac1/claim\"\n}"
             }
           ]
         },
@@ -4154,7 +4154,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"redemptionId\": \"b8fd8958-b080-4424-8db4-8064514c46fd\",\n    \"code\": \"GIFT-4CKN-TFBD\",\n    \"giftName\": \"Ốp lưng silicon\",\n    \"imageUrl\": \"https://picsum.photos/seed/op-lung-silicon/400\",\n    \"pointsSpent\": 500,\n    \"claimedAt\": \"2026-10-09T08:14:13.590488Z\"\n  }\n]"
+              "body": "[\n  {\n    \"redemptionId\": \"fdf45c8b-b95d-40b9-b201-665955c90892\",\n    \"code\": \"GIFT-69QG-JEUQ\",\n    \"giftName\": \"Ốp lưng silicon\",\n    \"imageUrl\": \"https://picsum.photos/seed/op-lung-silicon/400\",\n    \"pointsSpent\": 500,\n    \"claimedAt\": \"2026-12-03T14:44:17.807725Z\"\n  }\n]"
             }
           ]
         },
@@ -4221,7 +4221,7 @@
                 "description": "",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"orderRef\": \"ORD-100001\",\n  \"userId\": \"641d7b41-c507-4a48-b1c8-5f2c641f0ab3\",\n  \"amountSpent\": 99000000\n}",
+                  "raw": "{\n  \"orderRef\": \"ORD-100001\",\n  \"userId\": \"7403e097-5fab-4f22-95cd-990a2c2e6f3d\",\n  \"amountSpent\": 99000000\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -4238,7 +4238,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.617+00:00\",\n  \"path\": \"/api/loyalty/points\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"requestId\": \"01a04323-17381\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.856+00:00\",\n  \"path\": \"/api/loyalty/points\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"requestId\": \"194ecec0-1331\"\n}"
             }
           ]
         }
@@ -4317,7 +4317,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"content\": [\n    {\n      \"id\": \"b45d9c20-075b-448f-8ba3-4afb846ddbe8\",\n      \"orderRef\": \"ORD-100126\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"OUT_OF_STOCK\",\n      \"total\": 73940000.0,\n      \"itemCount\": 2,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 2\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-10-09T08:14:12.958753Z\"\n    },\n    {\n      \"id\": \"feb34835-daf5-44b4-a10a-2625484d2f14\",\n      \"orderRef\": \"ORD-100125\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"OUT_OF_STOCK\",\n      \"total\": 43980000.0,\n      \"itemCount\": 2,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-10-09T08:14:12.915922Z\"\n    },\n    {\n      \"id\": \"1d19ffd7-44e7-4972-90a3-1b16ebbc1827\",\n      \"orderRef\": \"ORD-100124\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"PAYMENT_FAILED\",\n      \"total\": 29990000.0,\n      \"itemCount\": 1,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-10-09T08:14:12.842121Z\"\n    },\n    {\n      \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n      \"orderRef\": \"ORD-100123\",\n      \"status\": \"CONFIRMED\",\n      \"failureCode\": null,\n      \"total\": 29990000.0,\n      \"itemCount\": 1,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 4,\n  \"totalPages\": 1\n}"
+              "body": "{\n  \"content\": [\n    {\n      \"id\": \"e42ca05a-217b-488a-b404-080843a6027d\",\n      \"orderRef\": \"ORD-100152\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"OUT_OF_STOCK\",\n      \"total\": 73940000.0,\n      \"itemCount\": 2,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 2\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-12-03T14:44:16.900698Z\"\n    },\n    {\n      \"id\": \"c4dac76d-0a46-4ff1-aa31-cc44586f8972\",\n      \"orderRef\": \"ORD-100151\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"OUT_OF_STOCK\",\n      \"total\": 43980000.0,\n      \"itemCount\": 2,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-12-03T14:44:16.825782Z\"\n    },\n    {\n      \"id\": \"57b0ddd2-6621-44ba-a247-3d372e57a7da\",\n      \"orderRef\": \"ORD-100150\",\n      \"status\": \"FAILED\",\n      \"failureCode\": \"PAYMENT_FAILED\",\n      \"total\": 29990000.0,\n      \"itemCount\": 1,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-12-03T14:44:16.689491Z\"\n    },\n    {\n      \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n      \"orderRef\": \"ORD-100149\",\n      \"status\": \"CONFIRMED\",\n      \"failureCode\": null,\n      \"total\": 29990000.0,\n      \"itemCount\": 1,\n      \"firstItem\": {\n        \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n        \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n        \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n        \"quantity\": 1\n      },\n      \"reviewed\": false,\n      \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 4,\n  \"totalPages\": 1\n}"
             }
           ],
           "event": [
@@ -4382,13 +4382,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba"
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a"
                   ]
                 },
                 "description": ""
@@ -4402,7 +4402,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n  \"orderRef\": \"ORD-100123\",\n  \"status\": \"CONFIRMED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"PAID\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"307fe4c1-4dda-43b9-b15f-4b24d51d7d45\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n}"
+              "body": "{\n  \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n  \"orderRef\": \"ORD-100149\",\n  \"status\": \"CONFIRMED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"PAID\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"1e4f3645-98a3-4dcb-86d6-6703edc22d9d\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n}"
             }
           ]
         },
@@ -4458,13 +4458,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba/status",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/status",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba",
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                     "status"
                   ]
                 },
@@ -4488,7 +4488,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n  \"orderRef\": \"ORD-100123\",\n  \"status\": \"COMPLETED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"PAID\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"307fe4c1-4dda-43b9-b15f-4b24d51d7d45\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n}"
+              "body": "{\n  \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n  \"orderRef\": \"ORD-100149\",\n  \"status\": \"COMPLETED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"PAID\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"1e4f3645-98a3-4dcb-86d6-6703edc22d9d\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n}"
             }
           ]
         },
@@ -4544,13 +4544,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba/status",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/status",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba",
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                     "status"
                   ]
                 },
@@ -4574,7 +4574,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.101680711Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"PENDING is an internal state and cannot be set\",\n  \"path\": \"/orders/5985b695-01f5-4372-bf2f-04fc27819bba/status\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.166379006Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"PENDING is an internal state and cannot be set\",\n  \"path\": \"/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/status\"\n}"
             }
           ]
         },
@@ -4621,13 +4621,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba/cancel",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/cancel",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba",
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                     "cancel"
                   ]
                 },
@@ -4642,7 +4642,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"5985b695-01f5-4372-bf2f-04fc27819bba\",\n  \"orderRef\": \"ORD-100123\",\n  \"status\": \"CANCELLED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"REFUNDED\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"307fe4c1-4dda-43b9-b15f-4b24d51d7d45\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-10-09T08:14:12.781989Z\"\n}"
+              "body": "{\n  \"id\": \"deb640ca-ea19-4dbb-a11b-cb7c3e44d94a\",\n  \"orderRef\": \"ORD-100149\",\n  \"status\": \"CANCELLED\",\n  \"failureCode\": null,\n  \"subtotal\": 29990000.0,\n  \"shippingFee\": 0.0,\n  \"total\": 29990000.0,\n  \"couponCode\": null,\n  \"discount\": 0.0,\n  \"paymentMethod\": \"MOCK_CARD\",\n  \"paymentStatus\": \"REFUNDED\",\n  \"paymentRef\": \"TXN-DEMO-0001\",\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyen Van B\",\n    \"phone\": \"0907654321\",\n    \"line1\": \"12 Nguyen Hue\",\n    \"ward\": \"Ben Nghe\",\n    \"district\": \"Quan 1\",\n    \"province\": \"Ho Chi Minh\"\n  },\n  \"items\": [\n    {\n      \"id\": \"1e4f3645-98a3-4dcb-86d6-6703edc22d9d\",\n      \"productId\": \"759d9034-b058-5375-aa35-cadf437332c3\",\n      \"productName\": \"Smart Tivi Samsung Neo QLED 4K 75 inch 2025 (75QN80F)\",\n      \"unitPrice\": 29990000.0,\n      \"quantity\": 1,\n      \"lineTotal\": 29990000.0,\n      \"thumbnailUrl\": \"https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/v/tv-ss-75qn80f-qled-4k-75_1_.png\",\n      \"reviewed\": false\n    }\n  ],\n  \"createdAt\": \"2026-12-03T14:44:16.588853Z\"\n}"
             },
             {
               "name": "409 Not cancellable",
@@ -4659,13 +4659,13 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/orders/5985b695-01f5-4372-bf2f-04fc27819bba/cancel",
+                  "raw": "{{baseUrl}}/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/cancel",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "orders",
-                    "5985b695-01f5-4372-bf2f-04fc27819bba",
+                    "deb640ca-ea19-4dbb-a11b-cb7c3e44d94a",
                     "cancel"
                   ]
                 },
@@ -4680,7 +4680,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-10-09T08:14:13.128996544Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_CANCELLABLE\",\n  \"message\": \"An order in status CANCELLED cannot be cancelled\",\n  \"path\": \"/orders/5985b695-01f5-4372-bf2f-04fc27819bba/cancel\"\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-03T14:44:17.235539423Z\",\n  \"status\": 409,\n  \"code\": \"ORDER_NOT_CANCELLABLE\",\n  \"message\": \"An order in status CANCELLED cannot be cancelled\",\n  \"path\": \"/orders/deb640ca-ea19-4dbb-a11b-cb7c3e44d94a/cancel\"\n}"
             }
           ]
         }

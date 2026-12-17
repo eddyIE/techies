@@ -18,3 +18,4 @@ tools/crawler/
 # Runtime logs. logback-spring.xml writes and rotates these per service; committing them
 # means every run shows up as a diff and rotated archives churn the history.
 */logs/
+scripts/

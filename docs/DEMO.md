@@ -9,18 +9,12 @@ cd techies
 cp .env.example .env          # first time only
 docker compose up --build -d
 
-# wait for all six services to report healthy
+# wait for all nine containers to report healthy
 docker compose ps
 ```
 
 Only **port 8080** is published. Every other service is reachable solely on the compose
 network — that is what makes the gateway's identity injection trustworthy.
-
-One-command version of everything below:
-
-```bash
-python3 scripts/demo.py
-```
 
 ## Fixtures
 

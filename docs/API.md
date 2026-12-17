@@ -2,8 +2,7 @@
 
 Everything the app needs to talk to the backend. The client is an Android app written
 in Java; it is a course demo and is not published to any store. **Every example is a real captured
-request and response**, not written by hand — regenerate with
-`python3 scripts/generate-api-docs.py` against a running stack.
+request and response**, not written by hand.
 
 ---
 

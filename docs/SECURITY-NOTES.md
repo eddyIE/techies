@@ -11,7 +11,7 @@ server, no firewall of our own, and no WAF.
 
 ## Geo restriction — Vietnam only
 
-`deploy/ngrok.yml.example` restricts traffic to `conn.geo.country_code == 'VN'`, enforced at
+The tunnel's traffic policy restricts traffic to `conn.geo.country_code == 'VN'`, enforced at
 ngrok's edge. A blocked request never reaches the gateway or any service, and costs no
 upstream work.
 

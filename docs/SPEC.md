@@ -47,14 +47,10 @@ must be proven to resolve and boot together before any module work starts.
 
 ## Commands
 
-**Every Maven command must be preceded by `source scripts/env.sh`.** This machine has two JDKs:
-an unversioned Homebrew `openjdk` (Java 27) shadows the keg-only `openjdk@21`, so plain `mvn`
-picks Java 27 and `/usr/libexec/java_home -v 21` also returns the 27 JDK. Building without the
-export compiles against the wrong JDK.
+**Maven must run on JDK 21.** If `./mvnw -version` reports another one, point `JAVA_HOME` at a
+JDK 21 first.
 
 ```bash
-source scripts/env.sh          # JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
-
 # Build everything, run unit tests
 ./mvnw clean install
 
@@ -88,7 +84,6 @@ techies/
   pom.xml                  → Parent POM: dependency management, shared plugins
   docker-compose.yml       → Postgres + Eureka + 5 services
   docs/                    → CAPABILITY-MAP.md, SPEC.md, SPEC-<module>.md, ADRs
-  tasks/                   → plan.md, todo.md (generated in Phase 2/3)
   common/                  → Shared error model, JWT claims, cross-service DTOs
   discovery-server/        → Eureka, port 8761
   api-gateway/             → Spring Cloud Gateway, port 8080 (only public port)

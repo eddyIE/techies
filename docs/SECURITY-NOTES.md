@@ -34,23 +34,29 @@ worth having.
 
 Treat it as noise reduction, not as a gate.
 
-## The real weakness, unchanged by any of the above
+## Password reset: proven by email, but not rate limited
 
-`POST /auth/check-email` reveals whether an account exists, and `POST /auth/reset-password`
-then changes that account's password given only the email address. **Anyone who reaches the
-API can take over any account whose email they know.**
+`POST /auth/reset-password` needs a 6-digit code mailed to the account's address, so knowing an
+email address is no longer enough to take an account over. The code lasts 10 minutes, works once,
+is stored only as a BCrypt hash and is deleted after five wrong guesses.
 
-This was a deliberate choice to keep the project small — no email infrastructure — and it is
-recorded in `docs/SPEC-identity.md` and `docs/EXTENSIONS.md`. The geo rule narrows who can
-reach it; it does not fix it.
+What that does not cover:
+
+- **The guess limit is per code, not per account.** Once a code is used up by wrong guesses, a new
+  one can be requested straight away. The 60-second wait applies only while an unexpired code
+  exists. With no rate limiting, someone persistent can keep guessing. The geo rule narrows who can
+  try; it does not fix it.
+- **Account existence is visible.** `check-email` reports it by design, `reset-password` answers 404
+  for an unknown address, and a repeated `resend-otp` is refused only for a real account.
+- **A reset does not end existing sessions.** Tokens already issued stay valid until they expire.
 
 Consequences to respect while the tunnel is up:
 
-- Register with throwaway emails only.
+- Register with an address you can read but do not depend on.
 - Never reuse a password you use anywhere else.
 - Stop the tunnel when you are not demonstrating: `pkill -f ngrok`.
 
-The fix is a short-lived reset token, roughly 15 lines, described in `docs/EXTENSIONS.md`.
+The fix is a limit per account and per IP address on requesting and checking codes.
 
 ## The AI assistant sends data to Google
 
@@ -96,7 +102,7 @@ product page.
 
 | | |
 |---|---|
-| No rate limiting | Login, registration and reset can be hit as fast as the network allows |
+| No rate limiting | Login, registration and reset can be hit as fast as the network allows. Only resending a code has a wait |
 | JWTs cannot be revoked | 30-day lifetime, no denylist; a password change does not end existing sessions |
 | No HTTPS between services | Plain HTTP inside the compose network, which is acceptable only because no service port is published |
 | Mock payment | No real provider, no card data, nothing to steal |
@@ -107,6 +113,8 @@ product page.
 Worth stating, so the list above is not mistaken for "nothing works":
 
 - **Passwords** are BCrypt hashed, never logged, never returned.
+- **Emailed codes** prove ownership of an address before a new account can log in or a password
+  can be reset.
 - **JWTs** are validated once at the gateway; a bad signature or expiry is rejected at the edge.
 - **Identity headers cannot be forged.** The gateway strips any inbound `X-User-*` before
   injecting the authenticated one — pinned by a test.

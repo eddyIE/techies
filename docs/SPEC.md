@@ -266,9 +266,8 @@ coverage on DTOs and config is waste.
 Answered 2026-09-20; recorded here so the reasoning is not lost.
 
 1. **Package root** — `vn.techies.ecommerce` ("Techies" is the store name).
-2. **Password reset** — no email, no token. `POST /auth/check-email` returns whether the account
-   exists, then `POST /auth/reset-password` takes email + new password directly. Accepted
-   limitation: anyone knowing an email can reset that account. Chosen deliberately for speed.
+2. **Password reset** — first built with no proof of ownership, for speed. Since identity `V3` it
+   needs a 6-digit code mailed to the account's address. See `SPEC-identity.md`.
 3. **JWT** — 30-day TTL, no refresh endpoint, no `/logout`. On expiry the user logs in again.
    `POST /logout` from sheet row 7 is cut; the client discards the token.
 4. **Stock** — reservation lifecycle dropped in favour of deduct + compensating restore.

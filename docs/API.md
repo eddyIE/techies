@@ -2370,7 +2370,7 @@ Against the screen list in the requirements spreadsheet:
 | Product Detail | PRODUCT-05 | also `GET /products/{id}/review-summary` |
 
 Forgot Password has no screen code in the sheet but is supported:
-`POST /auth/check-email` then `POST /auth/reset-password`.
+`POST /auth/check-email`, `POST /auth/resend-otp`, then `POST /auth/reset-password` with the code.
 
 ## Not implemented
 

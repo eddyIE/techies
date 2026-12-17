@@ -15,18 +15,16 @@ force every service to be publicly reachable and break the gateway's identity mo
 Once this has a public IP, three things in the current design become real risks. They were
 acceptable for a local demo and are **not** acceptable on the open internet.
 
-1. **Password reset has no ownership proof.** `POST /auth/check-email` tells anyone whether
-   an account exists, and `POST /auth/reset-password` then changes its password given only
-   the email. **Anyone who knows an email address can take over that account.** This was a
-   deliberate choice for speed (`docs/SPEC-identity.md`), and it is fine on localhost. In
-   public, either accept it and **use only fake emails and throwaway passwords**, or spend
-   the ~15 lines to add the short-lived token described in `docs/EXTENSIONS.md`.
-2. **No rate limiting anywhere.** Login, registration and reset can be hit as fast as the
-   network allows.
+1. **Emailed codes can be guessed at.** Resetting a password needs a 6-digit code sent to the
+   account's address, and five wrong guesses delete that code, but a new one can be requested
+   straight away. `POST /auth/check-email` also tells anyone whether an account exists. See
+   `docs/SECURITY-NOTES.md`.
+2. **No rate limiting** apart from a 60-second wait between codes. Login, registration and reset
+   can be hit as fast as the network allows, which is what makes the first point matter.
 3. **Seed data is public.** That is fine, but do not add anything real.
 
-Treat the deployment as a demo, not a service. Do not register with a real email and password
-you use anywhere else.
+Treat the deployment as a demo, not a service. Register with an address you can read but do
+not depend on, and never with a password you use anywhere else.
 
 ---
 
@@ -320,9 +318,8 @@ The changing URL means the mobile app must read the base URL from config rather 
 compiled in. A stable hostname needs a named tunnel, which requires a Cloudflare account and a
 domain you control.
 
-> **This makes the API genuinely public.** The password reset takes no proof of ownership, so
-> anyone who learns the URL can take over any account by email address alone. The URL is
-> random and unguessable, but treat the deployment as throwaway: use fake emails, never a
+> **This makes the API genuinely public.** There is no rate limiting, so anyone who learns the URL
+> can keep guessing passwords and reset codes. Treat the deployment as throwaway: never use a
 > password you use elsewhere, and stop the tunnel when you are not demonstrating
 > (`pkill -f 'cloudflared tunnel'`).
 

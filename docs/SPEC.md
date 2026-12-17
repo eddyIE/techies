@@ -5,13 +5,13 @@ Root spec. Shared conventions for every module. Module-specific contracts live i
 
 ## Objective
 
-A REST API backing an Android shopping app, written in Java, for a university course
-project. The app is a demo and is not published to any store.
+A REST API backing an Android shopping app, written in Java.
+The app is a demo and is not published to any store.
 No admin site; catalog, category and stock data are seeded by migration.
 
 **User:** an Android app consumer who browses products, manages a cart, and places orders.
-**Grader:** a lecturer assessing whether the microservice decomposition is real and whether
-the hard problem (distributed checkout) is solved rather than hand-waved.
+**Bar:** the microservice decomposition is real, and the hard problem (distributed checkout) is
+solved rather than hand-waved.
 
 **Explicitly out of scope** — cut deliberately as production-only concerns:
 admin/management site, real payment gateway, email/SMS delivery, shipping-carrier
@@ -213,7 +213,7 @@ in the log file, never in a response body.
 **Coverage bar:** ≥80% line coverage on `service/` packages. Elsewhere untargeted — chasing
 coverage on DTOs and config is waste.
 
-**Non-negotiable test cases.** These are the ones the lecturer will ask about:
+**Non-negotiable test cases.** These cover the hard problem:
 1. Checkout succeeds → order `CONFIRMED`, stock decremented, cart emptied.
 2. Checkout with payment failure → stock **restored** to its original value, order
    `FAILED(PAYMENT_FAILED)`, cart **not** emptied so the user can retry (per Order Flow).

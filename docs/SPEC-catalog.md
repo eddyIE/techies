@@ -85,7 +85,7 @@ generation. The products that fail that test keep their `V3` placeholder, which 
 the product correctly.
 
 These images are hotlinked and remain their publishers' copyright, used here for a
-non-published university demo. They are outside our control, so a URL can rotate or start
+non-published demo. They are outside our control, so a URL can rotate or start
 refusing hotlinks, and that image 404s until `V4` is regenerated.
 
 Shared fixed IDs live in `docs/SEED-IDS.md` so catalog and inventory migrations cannot drift.

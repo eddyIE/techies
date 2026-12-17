@@ -1,6 +1,6 @@
-# Capability Map: E-Commerce Mobile Backend (Nhóm 3)
+# Capability Map: E-Commerce Mobile Backend
 
-Source of requirements: `Java - BT Lớn.xlsx` (sheets: Chức năng, List màn hình, Order Flow).
+Source of requirements: a spreadsheet that is not in this repo (sheets: Chức năng, List màn hình, Order Flow).
 
 ## Modules
 

@@ -1,7 +1,7 @@
 # Security Notes
 
 What this deployment does and does not protect against. Written down because several of the
-weaknesses are deliberate choices for a course project, and a reader should be able to tell
+weaknesses are deliberate choices for a demo project, and a reader should be able to tell
 those apart from oversights.
 
 ## Exposure
@@ -26,9 +26,9 @@ worth having.
 **What it does not buy you.** It is not a security control:
 
 - **A VPN defeats it in seconds.** Anyone who wants in picks a Vietnamese exit node.
-- **It blocks legitimate users.** A teammate travelling, on a corporate VPN that egresses
+- **It blocks legitimate users.** Someone travelling, on a corporate VPN that egresses
   abroad, or on a mobile carrier routing through Singapore will get a 403 with no obvious
-  explanation. **If anyone reviewing or grading this project is outside Vietnam, they will be
+  explanation. **If anyone reviewing this project is outside Vietnam, they will be
   locked out** — remove the rule before sharing the URL with them.
 - **Geo-IP is approximate.** Country attribution from IP is wrong often enough to matter.
 

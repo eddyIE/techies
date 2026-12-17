@@ -1,6 +1,6 @@
 # Demo Walkthrough
 
-Everything a marker needs to see, in order. Every command is copy-pasteable.
+Every feature worth seeing, in order. Every command is copy-pasteable.
 
 ## Start the stack
 

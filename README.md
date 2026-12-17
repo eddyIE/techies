@@ -1,10 +1,9 @@
 # Techies — E-Commerce Mobile Backend
 
-The backend for an Android shopping app: eight Spring Boot services reached through a
-single gateway, covering accounts, catalogue, stock, cart, checkout, loyalty points and an AI product assistant. The
-interesting part is checkout, a distributed transaction that undoes itself when a step fails.
-
-Built for a university group project. I wrote the backend in this repository.
+The backend for an Android shopping app: eight Spring Boot services reached through a single
+gateway, covering accounts, catalogue, stock, cart, checkout, loyalty points and an AI product
+assistant. The interesting part is checkout, a distributed transaction that undoes itself when a
+step fails.
 
 Java 21 · Spring Boot 3.5 · Spring Cloud 2025.0 · PostgreSQL 16 · Docker Compose.
 

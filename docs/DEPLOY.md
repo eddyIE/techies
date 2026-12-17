@@ -13,7 +13,7 @@ force every service to be publicly reachable and break the gateway's identity mo
 ## Before you start: read this
 
 Once this has a public IP, three things in the current design become real risks. They were
-acceptable for a local university project and are **not** acceptable on the open internet.
+acceptable for a local demo and are **not** acceptable on the open internet.
 
 1. **Password reset has no ownership proof.** `POST /auth/check-email` tells anyone whether
    an account exists, and `POST /auth/reset-password` then changes its password given only
@@ -52,7 +52,7 @@ which case `ap-batam-1` or `ap-singapore-2` are within a few milliseconds of it 
 easier to get an instance in.
 
 The latency difference barely matters here — Singapore is roughly 30 ms from Vietnam and
-Tokyo roughly 70 ms, and nobody grading a REST API will notice. **Capacity is the real
+Tokyo roughly 70 ms, and nobody using a REST API will notice. **Capacity is the real
 constraint**, because a region you cannot launch a free instance in is worth nothing.
 
 ## 1. Create the VM
@@ -127,9 +127,7 @@ offers. Capacity is tracked per AD.
 **3. Keep retrying.** Capacity frees up at random, so try every availability domain again every so
 often. Most people land an instance within a few hours.
 
-> **Do not let this block your submission.** A local `docker compose up` demo is entirely
-> defensible for a graded project, and the deployment is a bonus. If capacity has not appeared
-> a day or two before the deadline, record a screen capture of the local demo and move on.
+> **Do not let this block you.** The same stack runs locally with `docker compose up`.
 
 ## 2. Open port 80 in the VCN
 
@@ -217,7 +215,7 @@ Memory: six JVMs at roughly 400 MB each is about 2.5 GB of the 12 GB available.
 > **Keep the instance busy enough not to be reclaimed.** Oracle may reclaim an Always Free
 > instance that stays under 20% CPU **and** under 20% network **and** under 20% memory
 > (A1 shapes) across a 7-day window. Six idle JVMs sit near that memory line, so an untouched
-> demo box is not guaranteed to survive. Before a deadline, either hit it periodically — a
+> demo box is not guaranteed to survive. Before a demo, either hit it periodically — a
 > cron'd `curl http://localhost/api/categories` every few minutes is enough — or be ready to
 > redeploy. A paid instance is never reclaimed.
 
@@ -232,7 +230,7 @@ already costs nothing, and 50% of nothing is nothing. Preemptible only saves mon
 are paying, which at this traffic level you will not be.
 
 What it would cost you is real: a preemptible instance can be terminated **at any time with
-two minutes' notice**, which is a poor property for a box you may need to show a lecturer.
+two minutes' notice**, which is a poor property for a box you may need to demo.
 Use a normal on-demand Always Free instance.
 
 (For completeness: `VM.Standard.A1.Flex` *is* a supported preemptible shape, and you can

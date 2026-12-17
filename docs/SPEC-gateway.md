@@ -45,7 +45,7 @@ Production would need mTLS or per-service token validation.
 
 ## Other Concerns
 
-- CORS permissive (`*`) — a mobile client is not browser-origin-bound, and this is a course project.
+- CORS permissive (`*`) — a mobile client is not browser-origin-bound, and this is a demo project.
 - Error envelope matches SPEC.md so the client parses gateway and service errors identically.
 - Timeouts: connect 2s, response 10s. Checkout is the slowest path; 10s covers it including the
   `TIMEOUT` payment simulation.

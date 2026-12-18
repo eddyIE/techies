@@ -1,0 +1,5 @@
+apiVersion: v2
+name: techies
+description: Techies microservices
+version: 0.1.0
+appVersion: "dev"

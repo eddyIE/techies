@@ -1,0 +1,20 @@
+apiVersion: v1
+data:
+  EUREKA_URL: http://discovery-server:8761/eureka/
+  LOG_DIR: /tmp/logs
+  POSTGRES_DB: techies
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: techies
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: techies
+    meta.helm.sh/release-namespace: default
+  creationTimestamp: "2026-12-18T03:15:37Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+  name: techies-config
+  namespace: default
+  resourceVersion: "42217"
+  uid: c247fd60-9b12-48ba-9945-c6a3652a697d

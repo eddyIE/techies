@@ -1,0 +1,4 @@
+memoryLimit: 512Mi
+services:
+  catalog-service:
+    replicas: 2

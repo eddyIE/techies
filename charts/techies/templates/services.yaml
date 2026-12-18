@@ -1,0 +1,46 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: { app: {{ $name }} }
+spec:
+  replicas: {{ $svc.replicas | default 1 }}
+  selector:
+    matchLabels: { app: {{ $name }} }
+  template:
+    metadata:
+      labels: { app: {{ $name }} }
+      annotations:
+        checksum/config: {{ toYaml $.Values.config | sha256sum }}
+    spec:
+      containers:
+        - name: {{ $name }}
+          image: {{ $.Values.image.repo }}/{{ $name }}:{{ $.Values.image.tag }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ $svc.port }}
+          envFrom:
+            - configMapRef: { name: techies-config }
+            - secretRef: { name: techies-secrets }
+          startupProbe:
+            httpGet: { path: /actuator/health, port: {{ $svc.port }} }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: {{ $svc.port }} }
+            periodSeconds: 5
+          resources:
+            requests: { memory: 256Mi }
+            limits: { memory: {{ $.Values.memoryLimit }} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector: { app: {{ $name }} }
+  ports:
+    - port: {{ $svc.port }}
+  {{- end }}

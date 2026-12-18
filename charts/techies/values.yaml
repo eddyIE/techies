@@ -1,0 +1,15 @@
+image:
+  repo: techies
+  tag: dev
+  pullPolicy: IfNotPresent
+memoryLimit: 512Mi
+config:
+  EUREKA_URL: http://discovery-server:8761/eureka/
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: techies
+  POSTGRES_USER: techies
+  LOG_DIR: /tmp/logs
+services:
+  discovery-server: { port: 8761 }
+  catalog-service: { port: 8082 }

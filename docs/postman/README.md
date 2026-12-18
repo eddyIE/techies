@@ -1,7 +1,7 @@
 # Postman collection
 
 Generated from the live API, so the saved examples are real captured responses rather than
-hand-written guesses. Regenerate with `python3 scripts/generate-postman.py`.
+hand-written guesses.
 
 ## Import
 

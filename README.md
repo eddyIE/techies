@@ -1,6 +1,10 @@
 # Techies — E-Commerce Mobile Backend
 
-REST API backing an Android shopping app (Java). University project, Nhóm 3.
+The backend for an Android shopping app: eight Spring Boot services reached through a single
+gateway, covering accounts, catalogue, stock, cart, checkout, loyalty points and an AI product
+assistant. The interesting part is checkout, a distributed transaction that undoes itself when a
+step fails.
+
 Java 21 · Spring Boot 3.5 · Spring Cloud 2025.0 · PostgreSQL 16 · Docker Compose.
 
 There is no admin site by design, so catalog, category and stock data are seeded by migration.
@@ -70,9 +74,8 @@ flowchart TB
 ```
 
 > A PNG of this diagram for slides or a written report is at
-> [`docs/images/architecture.png`](docs/images/architecture.png). Regenerate it with
-> `./scripts/render-diagrams.sh` after editing the diagram above — the markdown is the source
-> of truth and the script extracts from it, so the two cannot drift.
+> [`docs/images/architecture.png`](docs/images/architecture.png). The markdown above is the source
+> of truth, so export the PNG again after editing it.
 
 **Black arrows** are client traffic routed by the gateway. **Orange dotted arrows** are the
 service-to-service calls that make up the checkout saga — the part of this project that is
@@ -80,11 +83,12 @@ actually hard. Plain lines to the cylinders are each service's own database sche
 
 Three things the diagram is meant to show:
 
-1. **One way in.** Only `api-gateway` publishes a port. Every other service is reachable
+1. **One way in.** Of the services, only `api-gateway` publishes a port. The rest are reachable
    solely on the compose network, which is what makes the `X-User-Id` header it injects safe
    for the other services to trust.
-2. **`order` depends on the other four; none of them depend on it.** The dependency arrows
-   point one way, so there are no cycles.
+2. **Checkout depends on four services; none of them depend on `order`.** The dependency arrows
+   point one way, so there are no cycles. (`order` also asks `ai` to write review summaries, but
+   checkout never waits on it.)
 3. **No shared database.** One Postgres container, but each service owns a private schema and
    never reads another's. Cross-service data is fetched over HTTP, not by joining tables.
 
@@ -92,18 +96,23 @@ Three things the diagram is meant to show:
 
 Two hard problems, both concentrated in checkout. Everything else is deliberately thin CRUD.
 
-**1. A distributed transaction with compensation.** Checkout spans three services. Stock is
-deducted before payment is charged, so when payment fails that deduction must be undone:
+**1. A distributed transaction with compensation.** Checkout spans four services. Stock is
+deducted before payment is settled, so when payment fails that deduction must be undone:
 
 ```
-1. snapshot address     (identity)
-2. snapshot prices      (catalog)
-3. create order PENDING (local)
-4. deduct stock         (inventory)  ──fail──► FAILED(OUT_OF_STOCK), no payment attempted
-5. charge payment       (mock)       ──fail──► COMPENSATE: restore stock
-                                                FAILED(PAYMENT_FAILED), cart kept
-6. order CONFIRMED, cart cleared
+1. load cart            (local)
+2. snapshot address     (identity)
+3. snapshot prices      (catalog)
+4. create order PENDING (local, after spending a loyalty voucher if one was submitted)
+5. deduct stock         (inventory)  ──fail──► FAILED(OUT_OF_STOCK), voucher returned
+6. settle payment       (mock)       ──fail──► COMPENSATE: restore stock, return voucher
+                                                FAILED(PAYMENT_FAILED), items back in the cart
+7. order CONFIRMED
 ```
+
+Cash on delivery runs straight through. Any other method stops at step 6 as `AWAITING_PAYMENT`
+until the app reports the result to `POST /orders/{id}/payment`. A scheduled sweeper releases the
+stock of orders nobody comes back to pay for.
 
 Every step writes a row to `orders.saga_steps`, so the rollback can be *shown*, not just
 claimed. `docs/DEMO.md` §5 walks through it.
@@ -114,25 +123,33 @@ an atomic `UPDATE ... WHERE available >= qty`, `@Version` optimistic locking, an
 
 ## Run it
 
+Needs Docker with Compose.
+
 ```bash
 cp .env.example .env               # first time only
-./scripts/start.sh                 # everything up, detached, prints the public URL
+docker compose up -d --build       # the first build takes a while
+docker compose ps                  # wait until all nine containers are healthy
+curl http://localhost:8080/api/categories
 ```
 
-`start.sh` starts Docker if it is not running, brings up all seven containers, waits for
-Eureka registration (the gateway answers 503 for ~30s before that completes), starts the
-ngrok tunnel detached, and verifies the public URL actually serves before reporting success.
-It is safe to re-run: it reuses whatever is already healthy.
+That is Postgres, Eureka, the gateway and six business services. Each has a health check, and
+Compose starts them in dependency order.
 
 ```bash
-./scripts/start.sh --no-tunnel     # local only, no public URL
-./scripts/stop.sh                  # stop everything, keep data
-./scripts/stop.sh --clean          # also drop the database volume, reseeds next start
-python3 scripts/demo.py            # full end-to-end walkthrough
+docker compose up -d --build order-service   # rebuild one service
+docker compose down                          # stop everything, keep data
+docker compose down -v                       # also drop the database, reseeds next start
 ```
 
-Only **port 8080** is published. Everything else is reachable solely on the compose network,
-which is what makes the gateway's identity injection safe to trust.
+[`docs/DEMO.md`](docs/DEMO.md) is a full walkthrough with commands to copy.
+
+The gateway on **port 8080** is the only way into the services, which is what makes its identity
+injection safe to trust. Compose also publishes Postgres on 5432 for local `psql` access;
+`docker-compose.prod.yml` binds that to loopback.
+
+The assistant needs `GEMINI_API_KEY` and emailed codes need the `MAIL_*` settings in `.env`.
+Without mail, log in with the seeded demo account from `docs/DEMO.md`: a new account cannot log in
+until its emailed code is entered.
 
 After a restart the gateway can answer `503` for 10-20 seconds while it refreshes its Eureka
 registry. That is normal; retry rather than debugging it.
@@ -140,23 +157,22 @@ registry. That is normal; retry rather than debugging it.
 ## Build and test
 
 ```bash
-source scripts/env.sh              # REQUIRED — see note below
-./mvnw clean install               # build + all 115 tests
-./mvnw -pl order-service test      # one module
+./mvnw clean install               # build and run every test
+./mvnw -pl order-service -am test  # one module
 ```
 
-| Module | Tests | Covers |
+| Module | Test methods | Covers |
 |---|---:|---|
 | `common` | 19 | Error envelope, correlation id filter, problem logging |
-| `api-gateway` | 11 | Routing, JWT validation, header-forgery defence |
-| `identity-service` | 27 | Register/login/reset, JWT, profile, addresses |
-| `catalog-service` | 13 | Categories, search, detail, seeding |
+| `api-gateway` | 15 | Routing, JWT validation, header-forgery defence |
+| `identity-service` | 66 | Register/login/reset, emailed codes, JWT, profile, addresses |
+| `catalog-service` | 15 | Categories, search, detail, seeding |
 | `inventory-service` | 10 | Deduct, restore, idempotency, **oversell proof** |
-| `order-service` | 35 | Cart, **checkout saga**, payment, orders, cancel |
+| `order-service` | 128 | Cart, **checkout saga**, payment, cancel, coupons, reviews |
+| `loyalty-service` | 77 | Points, tiers, vouchers, gift claims |
+| `ai-service` | 60 | Chat stream, tool calling, review summaries |
 
-> **`source scripts/env.sh` is not optional on this machine.** An unversioned Homebrew
-> `openjdk` (Java 27) shadows the keg-only `openjdk@21`, so plain `mvn` picks the wrong JDK
-> and `/usr/libexec/java_home -v 21` also returns the 27 JDK.
+> **Use JDK 21.** If `./mvnw -version` reports another one, point `JAVA_HOME` at a JDK 21 first.
 
 > **Docker must be running before you test.** Most tests use Testcontainers for a real
 > Postgres. With the daemon down they fail with `Could not find a valid Docker environment`,
@@ -219,20 +235,24 @@ All public paths are prefixed `/api` at the gateway.
 
 | Area | Endpoints |
 |---|---|
-| Auth (public) | `POST /auth/register` · `/auth/login` · `/auth/check-email` · `/auth/reset-password` |
-| User | `GET /users/me` · `GET /users/{id}` · `PUT /users/me` · `PUT /users/me/password` |
+| Auth (public) | `POST /auth/register` · `/auth/login` · `/auth/verify-email` · `/auth/resend-otp` · `/auth/check-email` · `/auth/reset-password` |
+| User | `GET /users/me` · `GET /users/{id}` · `PUT /users/me` · `PUT /users/me/password` · `POST·DELETE /users/me/avatar` · `GET /users/{id}/avatar` (public) |
 | Address | `GET·POST /addresses` · `PUT·DELETE /addresses/{id}` |
 | Catalog (public) | `GET /categories` · `GET /products` · `GET /products/{id}` |
+| Reviews (public) | `GET /products/{id}/reviews` · `GET /products/{id}/review-summary` |
 | Stock (public) | `GET /stock/{productId}` |
 | Cart | `GET /cart` · `POST /cart/items` · `PUT·DELETE /cart/items/{id}` |
 | Checkout | `POST /checkout` |
-| Orders | `GET /orders` · `GET /orders/{id}` · `POST /orders/{id}/cancel` |
+| Orders | `GET /orders` · `GET /orders/{id}` · `POST /orders/{id}/payment` · `POST /orders/{id}/cancel` · `POST /orders/{id}/reviews` · `PUT /orders/{id}/status` (demo only) |
+| Loyalty | `GET /loyalty/me` · `/loyalty/vouchers` · `/loyalty/gifts` · `/loyalty/claimed-gifts` · `POST /loyalty/gifts/{id}/claim` |
+| Assistant | `POST /ai/chat` (server-sent events) |
 
 `POST /checkout` returns **200 even when the order fails** — read `order.status`. The mobile
 app needs the order id for both the Success and the Payment Result screen.
 
-Not routed by the gateway, and unreachable from the host: `/internal/**` on any service, and
-`/stock/deduct` and `/stock/restore`.
+Not routed by the gateway, and unreachable from the host: `/internal/**` on any service,
+`/stock/deduct`, `/stock/restore`, `/loyalty/points`, voucher consume and release, and
+`/ai/review-summary`.
 
 ## Documentation
 
@@ -244,38 +264,26 @@ Not routed by the gateway, and unreachable from the host: `/internal/**` on any 
 | `docs/DEMO.md` | Copy-pasteable walkthrough, including both checkout branches |
 | `docs/SEED-IDS.md` | Fixed UUIDs shared by the catalog and stock seed migrations |
 | `docs/EXTENSIONS.md` | What was deliberately left out, why, and what adding it would cost |
-| `tasks/plan.md`, `tasks/todo.md` | Build plan and task breakdown |
 | `logs/` | Runtime log output, gitignored |
 | `docs/images/` | PNG exports of the diagrams, for reports and slides |
 | `docs/DEPLOY.md` | Deploying to a free Oracle Cloud ARM VM, and why not Render |
 | `docs/API.md` | **API reference for the mobile team** — generated from real responses |
 | `docs/SECURITY-NOTES.md` | What the deployment does and does not protect against |
 | `docs/postman/` | **Importable Postman collection** with real saved examples |
-| `TECHIES_PUBLIC_URL` | Env var read by the doc/Postman generators. Unset, they emit a placeholder — the real tunnel host is deliberately not committed |
-| `scripts/rebuild.sh` | Rebuild a service and **wait until Docker reports it healthy** — use this instead of a bare `docker compose up -d --build` |
 | `ai-service/` | Gemini-backed product assistant, streamed over SSE, with catalogue search and web grounding |
-
-## Working in this repo
-
-- The project has its **own** git repo, but sits inside Homebrew's checkout at
-  `/opt/homebrew`. A session started here therefore inherits `/opt/homebrew/CLAUDE.md` and
-  `AGENTS.md`, which are Homebrew's Ruby rules (`./bin/brew lgtm`, Sorbet, RuboCop) and do
-  **not** apply to this Java project. Moving the project outside `/opt/homebrew/var/www`
-  would end that.
-- Compose keeps its project name (`techies-ecommerce`) in `docker-compose.yml`, so renaming
-  the folder does not orphan the containers or volumes.
 
 ## Known limitations
 
-All deliberate, all recorded in `docs/EXTENSIONS.md`:
+All deliberate, most recorded in `docs/EXTENSIONS.md`:
 
-- **Password reset has no ownership proof** — `check-email` then `reset-password` by email
-  alone. Chosen for speed; anyone knowing an email can take the account.
+- **No rate limiting** beyond the 60-second wait between emailed codes. `check-email` also reveals
+  whether an account exists.
 - **JWTs cannot be revoked** — 30-day lifetime, no denylist, no logout endpoint. Changing a
   password does not end existing sessions.
-- **No reservation lifecycle** — payment is synchronous, so deduct + restore is sufficient.
+- **No reservation lifecycle** — checkout deducts stock outright and restores it if the order is
+  not paid for.
 - **Compensation has no retry queue** — a failed restore is logged to `saga_steps` and must be
   replayed by hand. Inventory's idempotency makes replay safe.
 - **Search covers name and description only**, not the category a product belongs to.
-- **Orders end at CONFIRMED/FAILED/CANCELLED** — with no admin site, shipping states would be
-  unreachable code.
+- **No shipping states** — with no admin site nothing could drive them. `COMPLETED` is set only by
+  the demo status endpoint.

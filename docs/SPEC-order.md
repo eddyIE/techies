@@ -7,11 +7,11 @@ ORDER-03 Cancel Order screen.
 ## Objective
 
 Own the cart, the checkout saga, mock payment, and order history. This is the only module with
-real distributed complexity; it is where the project earns its grade.
+real distributed complexity; it is where the hard problem lives.
 
 ## Data Model
 
-The domain classes of this service, as `Hình 3.2` of the report. Composition is used where
+The domain classes of this service. Composition is used where
 the child cannot exist on its own: an `OrderItem` belongs to exactly one `Order` and dies
 with it, and `ShippingAddress` is an `@Embeddable` whose columns sit in the `orders` row
 rather than a table of its own. `ProductReview` points at an `OrderItem` rather than a
@@ -227,7 +227,7 @@ means an outbox table plus a background publisher — out of scope for this proj
 | `DECLINED` | declined → triggers compensation path |
 | `TIMEOUT` | sleeps past the step timeout → treated as declined, compensation path |
 
-A request field, not a config flag, so the lecturer can see both branches back-to-back without
+A request field, not a config flag, so a demo can show both branches back-to-back without
 restarting anything.
 
 ## Cancellation

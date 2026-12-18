@@ -1,9 +1,8 @@
 # Techies API — Reference for the Android App
 
 Everything the app needs to talk to the backend. The client is an Android app written
-in Java; it is a course demo and is not published to any store. **Every example is a real captured
-request and response**, not written by hand — regenerate with
-`python3 scripts/generate-api-docs.py` against a running stack.
+in Java; it is a demo and is not published to any store. **Every example is a real captured
+request and response**, not written by hand.
 
 ---
 
@@ -2344,7 +2343,7 @@ Where the customer reads the code back. Newest first, and never expires.
 
 ## Screen → endpoint map
 
-Against the screen list in `Java - BT Lớn.xlsx`:
+Against the screen list in the requirements spreadsheet:
 
 | Screen | Code | Endpoints |
 |---|---|---|
@@ -2371,7 +2370,7 @@ Against the screen list in `Java - BT Lớn.xlsx`:
 | Product Detail | PRODUCT-05 | also `GET /products/{id}/review-summary` |
 
 Forgot Password has no screen code in the sheet but is supported:
-`POST /auth/check-email` then `POST /auth/reset-password`.
+`POST /auth/check-email`, `POST /auth/resend-otp`, then `POST /auth/reset-password` with the code.
 
 ## Not implemented
 

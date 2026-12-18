@@ -13,20 +13,18 @@ force every service to be publicly reachable and break the gateway's identity mo
 ## Before you start: read this
 
 Once this has a public IP, three things in the current design become real risks. They were
-acceptable for a local university project and are **not** acceptable on the open internet.
+acceptable for a local demo and are **not** acceptable on the open internet.
 
-1. **Password reset has no ownership proof.** `POST /auth/check-email` tells anyone whether
-   an account exists, and `POST /auth/reset-password` then changes its password given only
-   the email. **Anyone who knows an email address can take over that account.** This was a
-   deliberate choice for speed (`docs/SPEC-identity.md`), and it is fine on localhost. In
-   public, either accept it and **use only fake emails and throwaway passwords**, or spend
-   the ~15 lines to add the short-lived token described in `docs/EXTENSIONS.md`.
-2. **No rate limiting anywhere.** Login, registration and reset can be hit as fast as the
-   network allows.
+1. **Emailed codes can be guessed at.** Resetting a password needs a 6-digit code sent to the
+   account's address, and five wrong guesses delete that code, but a new one can be requested
+   straight away. `POST /auth/check-email` also tells anyone whether an account exists. See
+   `docs/SECURITY-NOTES.md`.
+2. **No rate limiting** apart from a 60-second wait between codes. Login, registration and reset
+   can be hit as fast as the network allows, which is what makes the first point matter.
 3. **Seed data is public.** That is fine, but do not add anything real.
 
-Treat the deployment as a demo, not a service. Do not register with a real email and password
-you use anywhere else.
+Treat the deployment as a demo, not a service. Register with an address you can read but do
+not depend on, and never with a password you use anywhere else.
 
 ---
 
@@ -52,10 +50,10 @@ which case `ap-batam-1` or `ap-singapore-2` are within a few milliseconds of it 
 easier to get an instance in.
 
 The latency difference barely matters here — Singapore is roughly 30 ms from Vietnam and
-Tokyo roughly 70 ms, and nobody grading a REST API will notice. **Capacity is the real
+Tokyo roughly 70 ms, and nobody using a REST API will notice. **Capacity is the real
 constraint**, because a region you cannot launch a free instance in is worth nothing.
 
-## 1. Create the VM, with cloud-init
+## 1. Create the VM
 
 In the Oracle Cloud console: **Compute → Instances → Create instance**.
 
@@ -77,39 +75,30 @@ In the Oracle Cloud console: **Compute → Instances → Create instance**.
 
 Note the **public IP** when it finishes.
 
-### Paste the cloud-init script
-
-Before clicking Create, open **Show advanced options → Management → Cloud-init script** and
-paste the contents of `deploy/cloud-init.yaml`.
-
-It installs Docker, opens port 80 in the *host* firewall, pre-trusts GitHub's host key, adds
-the keep-alive cron, and writes `/opt/techies-deploy.sh` — everything that needs no
-credentials.
-
-**It deliberately does not clone the repo.** `eddyIE/techies` is private, and cloud-init
-user-data is readable from inside the instance via the metadata service at `169.254.169.254`,
-so a key pasted there would be readable by anyone who gets shell.
-
-> **"If the repo is private, how does cloud-init itself get onto the VM?"**
->
-> It does not come from the repo. You paste the text into the console, OCI stores it as
-> instance metadata, and cloud-init reads it from there at boot — GitHub is never involved.
-> `/opt/techies-deploy.sh` is *embedded* in that same paste via `write_files`, so the script
-> that needs the key is already on disk before any key exists.
->
-> | Stage | Needs repo access? |
-> |---|---|
-> | Pasting cloud-init into the console | No — the file is in your local checkout |
-> | Boot: Docker, firewall, `ssh-keyscan` | No — apt and a host-key fetch, no authentication |
-> | `sudo /opt/techies-deploy.sh` | **Yes** — this is the only step that clones |
-
-Watch it finish:
+### Install Docker and open the host firewall
 
 ```bash
 ssh ubuntu@<public-ip>
-tail -f /var/log/techies-prep.log
-ls /opt/techies-prep.done          # appears when prep is done
+
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl git iptables-persistent
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo tee /etc/apt/keyrings/docker.asc >/dev/null
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
+  | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker $USER && newgrp docker
+
+# Oracle's Ubuntu images drop everything but SSH.
+sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+sudo netfilter-persistent save
 ```
+
+All three base images (`maven`, `eclipse-temurin`, `postgres`) publish `linux/arm64`, so
+everything builds natively on Ampere. No emulation, no `--platform` flag.
 
 ### When there is no capacity
 
@@ -133,31 +122,15 @@ single core.
 **2. Do not pin a fault domain,** and cycle through every availability domain your region
 offers. Capacity is tracked per AD.
 
-**3. Retry on a loop.** `deploy/retry-launch.sh` attempts a launch across every AD once a
-minute until one succeeds, then prints the public IP. Most people land an instance within a
-few hours.
+**3. Keep retrying.** Capacity frees up at random, so try every availability domain again every so
+often. Most people land an instance within a few hours.
 
-```bash
-brew install oci-cli && oci setup config
-
-export COMPARTMENT_OCID=ocid1.compartment.oc1..xxx
-export SUBNET_OCID=ocid1.subnet.oc1..xxx
-export IMAGE_OCID=ocid1.image.oc1..xxx
-./deploy/retry-launch.sh                 # defaults to 1 OCPU / 6 GB
-```
-
-It passes `deploy/cloud-init.yaml` as user-data automatically, and stops immediately on a real
-error — a bad OCID or a quota problem will never fix itself by retrying, so only genuine
-capacity errors are retried.
-
-> **Do not let this block your submission.** A local `docker compose up` demo is entirely
-> defensible for a graded project, and the deployment is a bonus. If capacity has not appeared
-> a day or two before the deadline, record a screen capture of the local demo and move on.
+> **Do not let this block you.** The same stack runs locally with `docker compose up`.
 
 ## 2. Open port 80 in the VCN
 
 Oracle blocks traffic in two independent places, and missing either looks identical: the site
-simply never responds. Cloud-init already handled the host firewall; this layer is the VCN.
+simply never responds. Step 1 handled the host firewall; this layer is the VCN.
 
 In the console: Networking → your VCN → Subnet → Security List → Add Ingress Rule:
 
@@ -167,7 +140,7 @@ In the console: Networking → your VCN → Subnet → Security List → Add Ing
 | IP protocol | TCP |
 | Destination port | `80` |
 
-Or via the CLI, which is what `deploy/provision-network.sh` does:
+Or via the CLI:
 
 ```bash
 oci network security-list update --security-list-id "$SL" --force \
@@ -181,61 +154,26 @@ oci network security-list update --security-list-id "$SL" --force \
 > If the API is unreachable, this rule is the usual cause. Confirm the host side with
 > `sudo iptables -L INPUT -n --line-numbers | grep 80` on the VM.
 
-## 3. Give the VM read access, then deploy
-
-### Preferred: a read-only deploy key
-
-Scoped to this one repository and unable to push. Two commands on your laptop:
+## 3. Deploy
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/techies_deploy -C "techies oracle vm" -N ""
-cat ~/.ssh/techies_deploy.pub
+git clone https://github.com/eddyIE/techies.git && cd techies
+cp .env.example .env
+
+# Replace the placeholder secrets. Do not skip this: the placeholders are public, and anyone
+# who knows JWT_SECRET can mint a token for any user.
+sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')|" .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -base64 24 | tr -d '\n/+=')|" .env
+
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
-
-Paste that public key at **github.com/eddyIE/techies → Settings → Deploy keys → Add deploy
-key**. Leave *Allow write access* unchecked. Then:
-
-```bash
-scp ~/.ssh/techies_deploy ubuntu@<public-ip>:~/.ssh/
-ssh ubuntu@<public-ip> 'sudo DEPLOY_KEY=/home/ubuntu/.ssh/techies_deploy /opt/techies-deploy.sh'
-```
-
-### Alternative: your existing account key
-
-`~/.ssh/id_ed25519_gh` is the default the script expects, so this works with no extra flags:
-
-```bash
-scp ~/.ssh/id_ed25519_gh ubuntu@<public-ip>:~/.ssh/
-ssh ubuntu@<public-ip> 'sudo /opt/techies-deploy.sh'
-```
-
-> **Understand what this hands over.** That key authenticates as the GitHub *account*
-> `eddyIE`, not as this repository, so it can **push to every repo your account can reach**.
-> A VM on the public internet is a poor place to keep it, particularly one running an API
-> whose password reset takes no proof of ownership. The deploy key above takes 30 seconds and
-> removes the risk entirely. If you use the account key anyway, delete it from the VM after
-> the demo:
-> ```bash
-> ssh ubuntu@<public-ip> 'shred -u ~/.ssh/id_ed25519_gh'
-> ```
-
-### What the deploy script does
-
-`REPO_URL` defaults to `git@github.com:eddyIE/techies.git` and `DEPLOY_KEY` to
-`~/.ssh/id_ed25519_gh`; override either with an environment variable. The script clones (or
-fast-forwards an existing checkout), generates `JWT_SECRET` and `POSTGRES_PASSWORD` on the
-first run only, **refuses to start if the shipped placeholders are still in `.env`**, and
-brings the stack up with the production overlay.
-
-Re-run the same command to redeploy after a push. Existing secrets are kept, so app tokens
-keep working.
 
 Expect **15-25 minutes** on the first build.
 
 ## 4. Verify
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml ps   # 7 healthy
+docker compose -f docker-compose.yml -f docker-compose.prod.yml ps   # 9 healthy
 
 # Eureka registrations take ~30s after the containers report healthy.
 curl -s http://localhost/api/categories | head -c 200
@@ -245,8 +183,9 @@ From your laptop:
 
 ```bash
 curl -s http://<public-ip>/api/categories
-API=http://<public-ip>/api python3 scripts/demo.py   # full walkthrough
 ```
+
+To run the walkthrough in `docs/DEMO.md` against it, set `API=http://<public-ip>/api`.
 
 Reaching Postgres safely, without exposing it:
 
@@ -274,7 +213,7 @@ Memory: six JVMs at roughly 400 MB each is about 2.5 GB of the 12 GB available.
 > **Keep the instance busy enough not to be reclaimed.** Oracle may reclaim an Always Free
 > instance that stays under 20% CPU **and** under 20% network **and** under 20% memory
 > (A1 shapes) across a 7-day window. Six idle JVMs sit near that memory line, so an untouched
-> demo box is not guaranteed to survive. Before a deadline, either hit it periodically — a
+> demo box is not guaranteed to survive. Before a demo, either hit it periodically — a
 > cron'd `curl http://localhost/api/categories` every few minutes is enough — or be ready to
 > redeploy. A paid instance is never reclaimed.
 
@@ -289,7 +228,7 @@ already costs nothing, and 50% of nothing is nothing. Preemptible only saves mon
 are paying, which at this traffic level you will not be.
 
 What it would cost you is real: a preemptible instance can be terminated **at any time with
-two minutes' notice**, which is a poor property for a box you may need to show a lecturer.
+two minutes' notice**, which is a poor property for a box you may need to demo.
 Use a normal on-demand Always Free instance.
 
 (For completeness: `VM.Standard.A1.Flex` *is* a supported preemptible shape, and you can
@@ -301,20 +240,17 @@ not the capability.)
 Always Free instances are reclaimed if, across a 7-day window, they stay under **20% CPU and
 20% network and 20% memory**. An untouched demo box fits that description exactly.
 
-Two defences, both already in `deploy/cloud-init.yaml`:
+A keep-alive cron on the VM doubles as a health probe:
 
-1. A keep-alive cron hits `http://localhost/api/categories` every 5 minutes, which also
-   doubles as a health probe.
-2. The whole build is automated, so replacing the VM is one instance-create, not an
-   afternoon of re-reading this guide.
+```bash
+echo '*/5 * * * * ubuntu curl -fsS -o /dev/null http://localhost/api/categories || true' \
+  | sudo tee /etc/cron.d/techies-keepalive
+```
 
 ### Rebuilding from nothing
 
-Repeat steps 1 to 3: create the instance with `deploy/cloud-init.yaml` pasted in, add the VCN
-ingress rule, copy the deploy key up and run `sudo /opt/techies-deploy.sh`.
-
-That is roughly five minutes of clicking plus a 15-25 minute build, against an afternoon of
-following this guide by hand. The VCN rule is the only part that cannot be automated.
+Repeat steps 1 to 3: create the instance, install Docker, add the VCN ingress rule, then clone and
+start the stack.
 
 ### What survives a rebuild, and what does not
 
@@ -328,37 +264,12 @@ This is the useful consequence of seeding everything by migration: a rebuilt ins
 immediately demo-ready with the full catalogue. Only accounts created during a demo are lost,
 and those take seconds to recreate.
 
-If you would rather keep app tokens valid across a rebuild, set `JWT_SECRET_OVERRIDE` in the
-cloud-init script to the same value each time. Keep it somewhere private — anyone holding it
+If you would rather keep app tokens valid across a rebuild, reuse the same `JWT_SECRET` in
+`.env` each time. Keep it somewhere private — anyone holding it
 can mint a token for any user.
 
 To preserve real order history you would need a database backup, which is genuinely out of
 scope here; `docker compose exec postgres pg_dump` on a schedule is the starting point.
-
----
-
-## Appendix: manual setup, if you skipped cloud-init
-
-Only needed if you did not paste `deploy/cloud-init.yaml` at creation.
-
-```bash
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl git
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo tee /etc/apt/keyrings/docker.asc >/dev/null
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
-https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-sudo apt-get update
-sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-
-sudo usermod -aG docker $USER && newgrp docker
-docker --version && docker compose version
-```
-
-All three base images (`maven`, `eclipse-temurin`, `postgres`) publish `linux/arm64`, so
-everything builds natively on Ampere. No emulation, no `--platform` flag.
 
 ---
 
@@ -368,9 +279,9 @@ If you just need the API reachable from a phone or by the frontend team, skip th
 Cloudflare quick tunnel puts the stack you already run locally on a public HTTPS URL:
 
 ```bash
-docker compose up -d          # the stack must be running
-./scripts/tunnel.sh           # ngrok, stable URL
-./scripts/tunnel.sh cloudflare  # Cloudflare, random URL, no quota
+docker compose up -d                                 # the stack must be running
+ngrok http 8080                                      # ngrok, stable URL
+cloudflared tunnel --url http://localhost:8080       # or Cloudflare, random URL, no quota
 ```
 
 ngrok is the default. Its free **dev domain is stable across restarts**, so the frontend team
@@ -407,9 +318,8 @@ The changing URL means the mobile app must read the base URL from config rather 
 compiled in. A stable hostname needs a named tunnel, which requires a Cloudflare account and a
 domain you control.
 
-> **This makes the API genuinely public.** The password reset takes no proof of ownership, so
-> anyone who learns the URL can take over any account by email address alone. The URL is
-> random and unguessable, but treat the deployment as throwaway: use fake emails, never a
+> **This makes the API genuinely public.** There is no rate limiting, so anyone who learns the URL
+> can keep guessing passwords and reset codes. Treat the deployment as throwaway: never use a
 > password you use elsewhere, and stop the tunnel when you are not demonstrating
 > (`pkill -f 'cloudflared tunnel'`).
 

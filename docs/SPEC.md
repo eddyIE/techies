@@ -5,13 +5,13 @@ Root spec. Shared conventions for every module. Module-specific contracts live i
 
 ## Objective
 
-A REST API backing an Android shopping app, written in Java, for a university course
-project. The app is a demo and is not published to any store.
+A REST API backing an Android shopping app, written in Java.
+The app is a demo and is not published to any store.
 No admin site; catalog, category and stock data are seeded by migration.
 
 **User:** an Android app consumer who browses products, manages a cart, and places orders.
-**Grader:** a lecturer assessing whether the microservice decomposition is real and whether
-the hard problem (distributed checkout) is solved rather than hand-waved.
+**Bar:** the microservice decomposition is real, and the hard problem (distributed checkout) is
+solved rather than hand-waved.
 
 **Explicitly out of scope** — cut deliberately as production-only concerns:
 admin/management site, real payment gateway, email/SMS delivery, shipping-carrier
@@ -47,14 +47,10 @@ must be proven to resolve and boot together before any module work starts.
 
 ## Commands
 
-**Every Maven command must be preceded by `source scripts/env.sh`.** This machine has two JDKs:
-an unversioned Homebrew `openjdk` (Java 27) shadows the keg-only `openjdk@21`, so plain `mvn`
-picks Java 27 and `/usr/libexec/java_home -v 21` also returns the 27 JDK. Building without the
-export compiles against the wrong JDK.
+**Maven must run on JDK 21.** If `./mvnw -version` reports another one, point `JAVA_HOME` at a
+JDK 21 first.
 
 ```bash
-source scripts/env.sh          # JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
-
 # Build everything, run unit tests
 ./mvnw clean install
 
@@ -88,7 +84,6 @@ techies/
   pom.xml                  → Parent POM: dependency management, shared plugins
   docker-compose.yml       → Postgres + Eureka + 5 services
   docs/                    → CAPABILITY-MAP.md, SPEC.md, SPEC-<module>.md, ADRs
-  tasks/                   → plan.md, todo.md (generated in Phase 2/3)
   common/                  → Shared error model, JWT claims, cross-service DTOs
   discovery-server/        → Eureka, port 8761
   api-gateway/             → Spring Cloud Gateway, port 8080 (only public port)
@@ -218,7 +213,7 @@ in the log file, never in a response body.
 **Coverage bar:** ≥80% line coverage on `service/` packages. Elsewhere untargeted — chasing
 coverage on DTOs and config is waste.
 
-**Non-negotiable test cases.** These are the ones the lecturer will ask about:
+**Non-negotiable test cases.** These cover the hard problem:
 1. Checkout succeeds → order `CONFIRMED`, stock decremented, cart emptied.
 2. Checkout with payment failure → stock **restored** to its original value, order
    `FAILED(PAYMENT_FAILED)`, cart **not** emptied so the user can retry (per Order Flow).
@@ -271,9 +266,8 @@ coverage on DTOs and config is waste.
 Answered 2026-09-20; recorded here so the reasoning is not lost.
 
 1. **Package root** — `vn.techies.ecommerce` ("Techies" is the store name).
-2. **Password reset** — no email, no token. `POST /auth/check-email` returns whether the account
-   exists, then `POST /auth/reset-password` takes email + new password directly. Accepted
-   limitation: anyone knowing an email can reset that account. Chosen deliberately for speed.
+2. **Password reset** — first built with no proof of ownership, for speed. Since identity `V3` it
+   needs a 6-digit code mailed to the account's address. See `SPEC-identity.md`.
 3. **JWT** — 30-day TTL, no refresh endpoint, no `/logout`. On expiry the user logs in again.
    `POST /logout` from sheet row 7 is cut; the client discards the token.
 4. **Stock** — reservation lifecycle dropped in favour of deduct + compensating restore.

@@ -18,6 +18,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     strategy:
+      max-parallel: 2
       matrix:
         module: [ api-gateway, identity-service, catalog-service, inventory-service, order-service, ai-service, loyalty-service, discovery-server ]
     steps:
@@ -31,3 +32,9 @@ jobs:
           push: false
           cache-from: type=gha,scope=${{ matrix.module }}
           cache-to: type=gha,mode=max,scope=${{ matrix.module }}
+  ci-ok:
+    needs: [test, images]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success && test "${{ needs.images.result }}" = success

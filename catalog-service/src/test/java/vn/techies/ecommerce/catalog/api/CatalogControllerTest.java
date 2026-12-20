@@ -38,10 +38,10 @@ class CatalogControllerTest extends AbstractPostgresTest {
                 .andReturn().getResponse().getContentAsString());
     }
 
-    /** Seeded by V2 and V5, plus the `demo` category V6 adds for the tier-ladder walk. */
-    private static final int SEEDED_CATEGORIES = 12;
-    /** Seeded by V2 and V5, plus the three demo products V6 adds. */
-    private static final int SEEDED_PRODUCTS = 63;
+    /** Seeded by V2 and V5. V7 removed the `demo` category V6 had added. */
+    private static final int SEEDED_CATEGORIES = 11;
+    /** Seeded by V2 and V5. V7 removed the three demo products V6 had added. */
+    private static final int SEEDED_PRODUCTS = 60;
 
     /** MockMvc does not decode %XX in an embedded query string, so multi-word values go here. */
     private JsonNode search(String keyword) throws Exception {
@@ -70,9 +70,9 @@ class CatalogControllerTest extends AbstractPostgresTest {
         assertThat(body.get("page").asInt()).isZero();
         assertThat(body.get("size").asInt()).isEqualTo(20);
         assertThat(body.get("content")).hasSize(20);
-        // 42 seeded (2 inactive) plus 20 crawled plus 3 demo -- see docs/SEED-IDS.md.
+        // 42 seeded (2 inactive) plus 20 crawled; V7 removed the demo ones -- see docs/SEED-IDS.md.
         assertThat(body.get("totalElements").asLong()).isEqualTo(SEEDED_PRODUCTS);
-        assertThat(body.get("totalPages").asInt()).isEqualTo(4);
+        assertThat(body.get("totalPages").asInt()).isEqualTo(3);
     }
 
     @Test

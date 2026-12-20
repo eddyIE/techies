@@ -257,7 +257,7 @@ class GiftClaimTest extends AbstractPostgresTest {
         loyalty.claim(userId, GIFT_TIER_0);
 
         assertThat(loyalty.claimedGiftsFor(userId)).singleElement()
-                .extracting("imageUrl").isEqualTo("https://picsum.photos/seed/op-lung-silicon/400");
+                .extracting("imageUrl").isEqualTo("https://cdn2.cellphones.com.vn/insecure/rs:fill:0:0/q:90/plain/https://cellphones.com.vn/media/catalog/product/o/p/op-lung-iphone-15-pro-uag-monarch.png");
     }
 
     @Test

@@ -5,6 +5,7 @@
 # each running its own full Maven build.
 FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
+RUN echo '<settings><mirrors><mirror><id>gcp</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' > /usr/share/maven/conf/settings.xml
 
 # Warm the dependency cache on the POMs alone, so a source change does not re-download.
 COPY pom.xml .

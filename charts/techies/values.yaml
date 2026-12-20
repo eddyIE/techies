@@ -11,5 +11,11 @@ config:
   POSTGRES_USER: techies
   LOG_DIR: /tmp/logs
 services:
-  discovery-server: { port: 8761 }
-  catalog-service: { port: 8082 }
+  discovery-server:  { port: 8761 }
+  api-gateway:       { port: 8080 }
+  identity-service:  { port: 8081 }
+  catalog-service:   { port: 8082 }
+  inventory-service: { port: 8083 }
+  order-service:     { port: 8084 }
+  ai-service:        { port: 8085 }
+  loyalty-service:   { port: 8086 }
